@@ -37,3 +37,9 @@ This file was created with the repository's AI guidance and session log to provi
 - **What went wrong:** The initial `git filter-repo --version` probe failed because `git-filter-repo` was not installed.
 - **Why it happened:** The security review showed the sensitive dataset existed in Git history, but the history-rewriting utility was not available in the environment.
 - **How to avoid it next time:** Check tool availability before planning history cleanup; after a missing-tool failure, install the needed utility and invoke it by its verified full path if the script directory is not on `PATH`.
+
+### 2026-12-31 21:16:12 +02:00 — History preview started outside the repository
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell and git-filter-repo
+- **What went wrong:** The first `git-filter-repo --dry-run` failed because the command ran from the parent directory rather than the repository root.
+- **Why it happened:** The executable path was supplied, but the working directory was not changed before running it.
+- **How to avoid it next time:** Explicitly enter the repository root before invoking Git history tools; the preview was rerun successfully before making changes.

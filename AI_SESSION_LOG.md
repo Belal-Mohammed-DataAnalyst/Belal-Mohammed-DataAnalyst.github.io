@@ -51,3 +51,11 @@ Append one entry at the end of this file for every AI session. Keep existing ent
 - **Commands run:** Read-only `git log`, `git show`, and `git ls-tree` inspection.
 - **Outcome:** The remote feature branch already contains an initial project scaffold commit, while `main` does not contain the project folder. No project commit or push was run by this assistant after the user chose to keep changes local.
 - **Unresolved issues:** Local final edits remain uncommitted; avoid staging the downloaded raw data.
+
+### 2026-12-31 21:16:12 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell, Python, git-filter-repo, and read-only security-review agent
+- **Task requested:** Review the repository for unsecured files, remove confirmed exposures, and keep the repository organized without permission prompts.
+- **Files changed:** `.gitignore`, `AI_MISTAKES_AND_LESSONS.md`, `AI_SESSION_LOG.md`; removed the appointment and bikeshare raw CSVs and four tracked Python bytecode files.
+- **Commands run:** Installed `git-filter-repo` after the initial availability probe failed; ran the appointment and bikeshare unittest suites (4 and 3 passed); normalized `.gitignore` line endings and passed `git diff --check`; previewed and rewrote history to remove the raw dataset and bytecode paths; verified no matching paths remained in reachable history; force-pushed `main` with a lease from `c9cc9bd` to rewritten commit `d509429`.
+- **Outcome:** Removed the health-related appointment CSV, other local raw data, and tracked bytecode; added ignore rules; rewrote and published clean `main` history. Existing folders already separate website assets, CVs, and projects, so root-level GitHub Pages files were left in place.
+- **Unresolved issues:** GitHub may retain old objects through merged pull-request refs or cached views; contact GitHub Support if a complete purge beyond the rewritten `main` history is required.
