@@ -36,7 +36,7 @@ def download_hourly_csv(raw_dir: Path) -> Path:
         archive_bytes = response.read()
     with ZipFile(BytesIO(archive_bytes)) as archive:
         member = next(
-            (name for name in archive.namelist() if name.endswith("/hour.csv")),
+            (name for name in archive.namelist() if Path(name).name == "hour.csv"),
             None,
         )
         if member is None:
@@ -87,6 +87,7 @@ def summarize(hourly: pd.DataFrame) -> tuple[dict[str, object], pd.DataFrame]:
     working_day_average = (
         clean.groupby("workingday")["cnt"].mean().round(2).to_dict()
     )
+    weather_average = clean.groupby("weathersit")["cnt"].mean().round(2).to_dict()
     total_rides = int(clean["cnt"].sum())
     casual_rides = int(clean["casual"].sum())
     summary: dict[str, object] = {
@@ -106,6 +107,10 @@ def summarize(hourly: pd.DataFrame) -> tuple[dict[str, object], pd.DataFrame]:
         "average_rides_by_workingday_flag": {
             str(int(key)): float(value)
             for key, value in working_day_average.items()
+        },
+        "average_rides_by_weather_situation": {
+            str(int(key)): float(value)
+            for key, value in weather_average.items()
         },
     }
     return summary, hourly_demand

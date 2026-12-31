@@ -17,7 +17,7 @@ def sample_data() -> pd.DataFrame:
             "AppointmentDay": [
                 "2016-04-29T00:00:00Z",
                 "2016-05-06T00:00:00Z",
-                "2016-05-03T00:00:00Z",
+                "2016-05-01T00:00:00Z",
             ],
             "Age": [25, 40, 60],
             "SMS_received": [0, 1, 1],
@@ -33,7 +33,7 @@ class AppointmentAnalysisTests(unittest.TestCase):
         self.assertEqual(quality["input_rows"], 3)
         self.assertEqual(quality["negative_lead_time_rows_excluded"], 1)
         self.assertEqual(len(prepared), 2)
-        self.assertEqual(prepared["lead_days"].tolist(), [0, 6])
+        self.assertEqual(prepared["lead_days"].tolist(), [0, 7])
         self.assertEqual(prepared["no_show"].tolist(), [False, True])
 
     def test_rate_table_reports_aggregate_denominator(self) -> None:

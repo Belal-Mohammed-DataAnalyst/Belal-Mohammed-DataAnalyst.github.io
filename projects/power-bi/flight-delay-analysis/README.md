@@ -11,6 +11,10 @@ This starter uses Vega's 2,000-row `flights-2k.json` sample. It contains flight 
 - Dataset repository license: [MIT](https://github.com/vega/vega-datasets/blob/main/LICENSE)
 - The Power Query source is in [`queries/Flights.m`](queries/Flights.m).
 
+## Initial findings
+
+On this sample, 78.65% of flights had a recorded delay of 15 minutes or less; the average recorded delay was 6.78 minutes. These are sample-only figures from January–March 2001, not representative estimates for current US air travel.
+
 ## Model and dashboard
 
 Load `Flights` as the fact table. Create `DimDate`, `DimOrigin`, and `DimDestination` as distinct-value reference queries and relate each dimension one-to-many to `Flights`. Keep the two airport relationships separate; do not use one ambiguous airport relationship for both origin and destination.
@@ -21,7 +25,7 @@ Suggested report pages:
 2. **Route performance:** origin/destination matrix, average delay, and delayed-flight rate.
 3. **Departure time:** delay rate by hour and weekday.
 
-Measures are in [`measures/Flights.dax`](measures/Flights.dax); an example route-ranking query is in [`sql/route_delay_analysis.sql`](sql/route_delay_analysis.sql).
+Measures are in [`measures/Flights.dax`](measures/Flights.dax); SQL table/index setup is in [`sql/create_flights_table.sql`](sql/create_flights_table.sql), and an example route-ranking query is in [`sql/route_delay_analysis.sql`](sql/route_delay_analysis.sql).
 
 ## Build status
 

@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
+from io import BytesIO
 from pathlib import Path
+from urllib.request import urlopen
+from zipfile import ZipFile
 
 import matplotlib
 
@@ -20,6 +23,30 @@ REQUIRED_COLUMNS = {
     "SMS_received",
     "No-show",
 }
+KAGGLE_DATASET_URL = (
+    "https://www.kaggle.com/api/v1/datasets/download/"
+    "joniarroba/noshowappointments"
+)
+
+
+def download_dataset(raw_dir: Path) -> Path:
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    target = raw_dir / "KaggleV2-May-2016.csv"
+    with urlopen(KAGGLE_DATASET_URL, timeout=60) as response:
+        archive_bytes = response.read()
+    with ZipFile(BytesIO(archive_bytes)) as archive:
+        member = next(
+            (
+                name
+                for name in archive.namelist()
+                if Path(name).name == target.name
+            ),
+            None,
+        )
+        if member is None:
+            raise ValueError("The Kaggle archive does not contain the expected CSV.")
+        target.write_bytes(archive.read(member))
+    return target
 
 
 def prepare_appointments(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
@@ -156,7 +183,8 @@ def write_artifacts(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--input", type=Path)
+    parser.add_argument("--download-kaggle", action="store_true")
     parser.add_argument(
         "--output-dir",
         type=Path,
@@ -164,7 +192,14 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    raw = pd.read_csv(args.input)
+    if args.download_kaggle == (args.input is not None):
+        parser.error("Provide exactly one of --input or --download-kaggle.")
+    input_path = (
+        download_dataset(Path(__file__).resolve().parent / "data" / "raw")
+        if args.download_kaggle
+        else args.input
+    )
+    raw = pd.read_csv(input_path)
     prepared, quality = prepare_appointments(raw)
     summary = write_artifacts(prepared, quality, args.output_dir)
     print(json.dumps(summary, indent=2))
