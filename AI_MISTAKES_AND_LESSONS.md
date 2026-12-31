@@ -31,3 +31,9 @@ This file was created with the repository's AI guidance and session log to provi
 - **What went wrong:** The first UCI archive lookup assumed `hour.csv` was nested in a folder; an appointment test fixture expected a negative lead time although its dates were the same day/positive; several guessed dataset URLs returned 404; and the first Superstore CSV read assumed UTF-8.
 - **Why it happened:** Dataset archive layout, endpoint paths, date normalization, and source encoding were not checked before the first run.
 - **How to avoid it next time:** Verify data URLs and archive members, inspect source encoding, and calculate fixture dates after the same normalization used by production code. The URLs and code were corrected, and the focused tests passed.
+
+### 2026-12-31 21:12:47 +02:00 — History cleanup utility was unavailable
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell and Git
+- **What went wrong:** The initial `git filter-repo --version` probe failed because `git-filter-repo` was not installed.
+- **Why it happened:** The security review showed the sensitive dataset existed in Git history, but the history-rewriting utility was not available in the environment.
+- **How to avoid it next time:** Check tool availability before planning history cleanup; after a missing-tool failure, install the needed utility and invoke it by its verified full path if the script directory is not on `PATH`.
