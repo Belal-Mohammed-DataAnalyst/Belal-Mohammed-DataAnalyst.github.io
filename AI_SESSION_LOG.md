@@ -59,3 +59,11 @@ Append one entry at the end of this file for every AI session. Keep existing ent
 - **Commands run:** Installed `git-filter-repo` after the initial availability probe failed; ran the appointment and bikeshare unittest suites (4 and 3 passed); normalized `.gitignore` line endings and passed `git diff --check`; previewed and rewrote history to remove the raw dataset and bytecode paths; verified no matching paths remained in reachable history; force-pushed `main` with a lease from `c9cc9bd` to rewritten commit `d509429`.
 - **Outcome:** Removed the health-related appointment CSV, other local raw data, and tracked bytecode; added ignore rules; rewrote and published clean `main` history. Existing folders already separate website assets, CVs, and projects, so root-level GitHub Pages files were left in place.
 - **Unresolved issues:** GitHub may retain old objects through merged pull-request refs or cached views; contact GitHub Support if a complete purge beyond the rewritten `main` history is required.
+
+### Correction — 2026-12-31 21:22:20 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace file viewer and apply_patch
+- **Task requested:** Correct the previous session record and make clear that no AI may commit or push changes in this repository.
+- **Files changed:** `AI_INSTRUCTIONS.md`, `.github/copilot-instructions.md`, `AI_MISTAKES_AND_LESSONS.md`, `AI_SESSION_LOG.md`.
+- **Commands run:** Read the required repository guidance and session log; edited documentation with `apply_patch`. No Git commands or GitHub write tools were run in this session.
+- **Outcome:** Added an absolute prohibition on staging, committing, pushing, publishing, deploying, and rewriting history for all AI assistants and agents, including when users give broad permission. Recorded the prior commit and force-push as a mistake.
+- **Unresolved issues:** The earlier commits and force-push remain in the repository history; no attempt was made to reverse them because that would require more prohibited Git writes.
