@@ -19,3 +19,35 @@ Append one entry at the end of this file for every AI session. Keep existing ent
 - **Commands run:** PowerShell inspection using `Test-Path`, `Get-Content`, and `Get-ChildItem -Force` at `D:\Mywebsite` and `D:\Mywebsite\Belal_Mohamed.github.io` to locate existing guidance and identify the Git repository. No Git commands were run.
 - **Outcome:** Created these files to establish consistent safety rules, required pre-work reading, session summaries, and lessons learned for current and future AI assistants. No Git or GitHub actions were performed.
 - **Unresolved issues:** None
+
+## Session — 2026-12-31 20:15:27 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace file viewer and web fetch
+- **Task requested:** Show the portfolio page and explain how to navigate to it.
+- **Files changed:** `AI_SESSION_LOG.md`
+- **Commands run:** Read `README.md`, `index.html`, `styles.css`, and `script.js`; fetched `https://belal-mohammed-dataanalyst.github.io/Belal_Mohamed.github.io/` to confirm the live page loads. No shell or Git commands were run.
+- **Outcome:** Confirmed the published portfolio is reachable and identified its section navigation links.
+- **Unresolved issues:** None
+
+### 2026-12-31 20:36:17 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell, apply_patch, Python, GitHub read-only tools
+- **Task requested:** Improve the GitHub portfolio README, then begin two Power BI and two Python projects in the existing repository.
+- **Files changed:** `README.md`, `data/projects.js`, `projects/README.md`, `projects/power-bi/flight-delay-analysis/`, `projects/power-bi/superstore-profit-analysis/`, `projects/python/requirements.txt`, `projects/python/.gitignore`, `projects/python/bikeshare-analysis/`, `projects/python/appointment-noshow/`, `AI_MISTAKES_AND_LESSONS.md`, `AI_SESSION_LOG.md`.
+- **Commands run:** Committed and pushed README commit `f0871a8` to `main`; installed `pandas`, `numpy`, and `matplotlib`; ran focused `unittest` suites (initial failures corrected; final 3 bikeshare and 4 appointment tests passed); ran both Python analyses on the public datasets; ran `compileall`; checked `git diff --check` and branch status. Initial UCI archive lookup, appointment fixture assertions, and UTF-8 Superstore read failed and were corrected.
+- **Outcome:** The recruiter-focused repository README is live. Local project assets include Power Query/DAX/SQL starter files for two Power BI projects and tested Python analyses with aggregate charts for bikeshare and appointment no-shows.
+- **Unresolved issues:** Power BI Desktop is unavailable, so no `.pbix` files were created or validated. Project changes remain uncommitted/unpublished; repository instructions require explicit approval for further Git actions, `.gitignore` changes, and dependency installation. Kaggle source terms should be checked before reuse.
+
+### Follow-up — 2026-12-31 20:45:41 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); apply_patch, PowerShell
+- **Task requested:** Respect the user's choice to keep project changes local and not retain the new dependency/ignore setup.
+- **Files changed:** Removed `projects/python/requirements.txt` and `projects/python/.gitignore`; updated the two Python project READMEs with direct package-install commands; appended this follow-up.
+- **Commands run:** No Git action. `apply_patch` only.
+- **Outcome:** No additional project changes were committed or pushed by this assistant. Local final edits and downloaded datasets remain in the worktree.
+- **Unresolved issues:** The raw downloaded datasets are not ignored now; do not stage them. Power BI `.pbix` files still require Power BI Desktop.
+
+### Correction — 2026-12-31 20:45:41 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Git read-only inspection
+- **Task requested:** Correct the publishing status after checking branch history.
+- **Files changed:** `AI_SESSION_LOG.md`
+- **Commands run:** Read-only `git log`, `git show`, and `git ls-tree` inspection.
+- **Outcome:** The remote feature branch already contains an initial project scaffold commit, while `main` does not contain the project folder. No project commit or push was run by this assistant after the user chose to keep changes local.
+- **Unresolved issues:** Local final edits remain uncommitted; avoid staging the downloaded raw data.

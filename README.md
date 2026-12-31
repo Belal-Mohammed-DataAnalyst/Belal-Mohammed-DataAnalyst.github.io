@@ -25,12 +25,13 @@ Power BI (DAX, Power Query, semantic models, paginated reports) · SQL (SQL Serv
 
 ## About this repository
 
-Static portfolio website for Belal Mohamed. The site presents services, experience, credentials, and selected projects; detailed project case studies are being developed.
+Static portfolio website for Belal Mohamed. The site presents services, experience, credentials, and selected projects. The project source assets and initial analyses are organized in [`projects/`](projects/README.md); Power BI dashboard files are still pending validation in Power BI Desktop.
 
 ## Repository structure
 
 - `index.html`, `styles.css` and `script.js` contain the portfolio page, styling and interactions.
 - `data/` contains project and service content; `images/` contains site images.
+- `projects/` contains the Power BI model assets and reproducible Python analyses.
 - `my cvs/` stores CV files. The supplied DOCX is linked from the portfolio; the existing PDF is kept alongside it.
 
 ## Local development
@@ -51,7 +52,6 @@ This repository is a project repository named `Belal_Mohamed.github.io`.
 ## Before publishing
 
 - Create a Formspree form and replace `YOUR_FORM_ID` in `index.html`.
-- Confirm the outcome claims in the Results section and the exact periods they refer to.
-- Add real project screenshots, approaches, results and links in `data/projects.js`.
+- Validate the Power BI projects in Power BI Desktop and replace their screenshot placeholders in `data/projects.js`.
+- Confirm the outcome claims in the Results section and project cards, including the exact source and period.
 - Confirm that `my cvs/Belal Mohammed - Data Analyst - Final.docx` is the latest CV.
-- Replace or remove the "Details coming soon" project copy after real case-study details are added.
