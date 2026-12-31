@@ -2,6 +2,12 @@
 
 Static portfolio website for Belal Mohamed.
 
+## Repository structure
+
+- `index.html`, `styles.css` and `script.js` contain the portfolio page, styling and interactions.
+- `data/` contains project and service content; `images/` contains site images.
+- `my cvs/` stores CV files. The supplied DOCX is linked from the portfolio; the existing PDF is kept alongside it.
+
 ## Local development
 
 Open `index.html` directly in a browser, or run a static server from this folder.
@@ -22,5 +28,5 @@ This repository is a project repository named `Belal_Mohamed.github.io`.
 - Create a Formspree form and replace `YOUR_FORM_ID` in `index.html`.
 - Confirm the outcome claims in the Results section and the exact periods they refer to.
 - Add real project screenshots, approaches, results and links in `data/projects.js`.
-- Confirm that `Belal_Mohamed_CV.pdf` is the latest CV.
+- Confirm that `my cvs/Belal Mohammed - Data Analyst - Final.docx` is the latest CV.
 - Replace or remove the "Details coming soon" project copy after real case-study details are added.
