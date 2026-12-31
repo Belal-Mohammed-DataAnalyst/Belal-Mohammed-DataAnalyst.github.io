@@ -1,0 +1,32 @@
+Sales =
+SUM ( FactSales[Sales] )
+
+Profit =
+SUM ( FactSales[Profit] )
+
+Profit Margin =
+DIVIDE ( [Profit], [Sales] )
+
+Order Count =
+DISTINCTCOUNT ( FactSales[Order ID] )
+
+Average Order Value =
+DIVIDE ( [Sales], [Order Count] )
+
+Discounted Sales =
+CALCULATE (
+    [Sales],
+    KEEPFILTERS ( FactSales[Discount] > 0 )
+)
+
+Loss-Making Sales =
+CALCULATE (
+    [Sales],
+    KEEPFILTERS ( FactSales[Profit] < 0 )
+)
+
+Loss-Making Order Count =
+CALCULATE (
+    [Order Count],
+    KEEPFILTERS ( FactSales[Profit] < 0 )
+)

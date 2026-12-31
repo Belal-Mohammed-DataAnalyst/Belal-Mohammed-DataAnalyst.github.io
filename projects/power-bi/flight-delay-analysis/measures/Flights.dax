@@ -1,0 +1,26 @@
+Flight Count =
+COUNTROWS ( Flights )
+
+On-Time Flights (15 min threshold) =
+CALCULATE (
+    [Flight Count],
+    KEEPFILTERS ( Flights[delay] <= 15 )
+)
+
+On-Time Rate =
+DIVIDE ( [On-Time Flights (15 min threshold)], [Flight Count] )
+
+Average Delay (minutes) =
+AVERAGE ( Flights[delay] )
+
+Flights Delayed Over 15 Minutes =
+CALCULATE (
+    [Flight Count],
+    KEEPFILTERS ( Flights[delay] > 15 )
+)
+
+Flights Delayed at Least 60 Minutes =
+CALCULATE (
+    [Flight Count],
+    KEEPFILTERS ( Flights[delay] >= 60 )
+)
