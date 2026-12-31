@@ -40,15 +40,3 @@ function show(tool) {
   $('filters').append(button);
 });
 show('All');
-
-$('form').addEventListener('submit', event => {
-  const form = event.target;
-  if (!form.action.includes('YOUR_FORM_ID')) return;
-  event.preventDefault();
-  const data = new FormData(form);
-  const subject = encodeURIComponent(data.get('service'));
-  const body = encodeURIComponent(
-    `${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`
-  );
-  location.href = `mailto:mr.belalmohamed.ali@gmail.com?subject=${subject}&body=${body}`;
-});

@@ -160,13 +160,27 @@
             <a href="my%20cvs/Belal%20Mohammed%20-%20Data%20Analyst%20-%20Final.docx" download>Download CV</a>
           </p>
         </div>
-        <form id="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <label>Name<input name="name" autocomplete="name" required></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Service needed<select name="service" id="serviceSelect" required></select></label>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <button class="btn" type="submit">Send message</button>
-          <p class="form-note">The form currently opens your email app because the Formspree form ID is not configured yet.</p>
+        <form id="form" action="https://formspree.io/f/xrpkdrow" method="POST">
+          <p data-fs-success role="status" aria-live="polite"></p>
+          <p data-fs-error role="alert" aria-live="assertive"></p>
+          <label>Name
+            <input name="name" autocomplete="name" data-fs-field required>
+            <span data-fs-error="name"></span>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" data-fs-field required>
+            <span data-fs-error="email"></span>
+          </label>
+          <label>Service needed
+            <select name="service" id="serviceSelect" data-fs-field required></select>
+            <span data-fs-error="service"></span>
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" data-fs-field required></textarea>
+            <span data-fs-error="message"></span>
+          </label>
+          <button class="btn" type="submit" data-fs-submit-btn>Send message</button>
+          <p class="form-note">Your message will be sent through Formspree. Please do not include sensitive information.</p>
         </form>
       </div>
     </section>
@@ -178,5 +192,12 @@
   <script src="data/services.js"></script>
   <script src="data/projects.js"></script>
   <script src="script.js"></script>
+  <script>
+    window.formspree = window.formspree || function () {
+      (window.formspree.q = window.formspree.q || []).push(arguments);
+    };
+    window.formspree('initForm', { formElement: '#form', formId: 'xrpkdrow' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
