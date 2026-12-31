@@ -1,6 +1,31 @@
-# Belal Mohamed portfolio
+# Belal Mohamed | Senior BI Developer & Data Analyst
 
-Static portfolio website for Belal Mohamed.
+BI Developer and Data Analyst with 6+ years of experience turning operational data into clear reporting and business decisions across travel, e-commerce, and healthcare.
+
+[Portfolio website](https://belal-mohammed-dataanalyst.github.io/Belal_Mohamed.github.io/) ·
+[LinkedIn](https://www.linkedin.com/in/belal-mohamed-ali/) ·
+[CV (DOCX)](my%20cvs/Belal%20Mohammed%20-%20Data%20Analyst%20-%20Final.docx) ·
+[PL-300 credential](https://learn.microsoft.com/en-us/users/belalmohamed-8393/credentials/a28bc7dd4c0c54fa?ref=https%3A%2F%2Fwww.linkedin.com%2F)
+
+## Selected impact
+
+- Automated recurring Power BI and paginated reporting, saving about two hours of manual work per day.
+- Reduced patient wait times by 20% through patient-flow analysis.
+- Supported a 15% sales increase and 10% lower operating costs with reporting and analysis.
+
+## Technical focus
+
+Power BI (DAX, Power Query, semantic models, paginated reports) · SQL (SQL Server, Oracle, MySQL, PostgreSQL, Amazon Athena) · Python (Pandas, NumPy) · Power Automate · Tableau · Looker
+
+## Experience
+
+- **Business Intelligence Developer — Web Travel Group** · 2022–present
+- **Data Analyst — Tekeya** · 2022–2023
+- **Data Analyst — Everlast Wellness Medical Center** · 2018–2022
+
+## About this repository
+
+Static portfolio website for Belal Mohamed. The site presents services, experience, credentials, and selected projects; detailed project case studies are being developed.
 
 ## Repository structure
 
