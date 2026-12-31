@@ -19,3 +19,15 @@ For each entry, record:
 ## Initial baseline — 2026-12-31
 
 This file was created with the repository's AI guidance and session log to provide future assistants a place to record and learn from mistakes. No earlier entries were available because this file did not previously exist.
+
+### 2026-12-31 20:36:17 +02:00 — Missed newly added repository workflow rules
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell, apply_patch, Python, GitHub read-only tools
+- **What went wrong:** Repository workflow files appeared while this task was underway. I read `AI_INSTRUCTIONS.md` before `AI_MISTAKES_AND_LESSONS.md`, and had already installed project dependencies and modified `projects/python/.gitignore` without the explicit approvals required by those rules. I also committed and pushed the README to `main` before discovering the repository's Git action rules.
+- **Why it happened:** The repository instructions were not present in the initial local tree and appeared on a concurrent branch update; I did not re-check for new instructions before continuing.
+- **How to avoid it next time:** Re-check repository instructions after branch/worktree changes and before each phase. Ask for explicit approval before changing `.gitignore`, installing dependencies, or committing/pushing.
+
+### 2026-12-31 20:36:17 +02:00 — Corrected dataset and test assumptions
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Python
+- **What went wrong:** The first UCI archive lookup assumed `hour.csv` was nested in a folder; an appointment test fixture expected a negative lead time although its dates were the same day/positive; several guessed dataset URLs returned 404; and the first Superstore CSV read assumed UTF-8.
+- **Why it happened:** Dataset archive layout, endpoint paths, date normalization, and source encoding were not checked before the first run.
+- **How to avoid it next time:** Verify data URLs and archive members, inspect source encoding, and calculate fixture dates after the same normalization used by production code. The URLs and code were corrected, and the focused tests passed.

@@ -1,0 +1,9 @@
+{
+  "input_rows": 110527,
+  "negative_age_rows_excluded": 1,
+  "negative_lead_time_rows_excluded": 5,
+  "valid_rows": 110521,
+  "no_show_count": 22314,
+  "no_show_rate_pct": 20.19,
+  "unique_appointment_dates": 27
+}
