@@ -1,0 +1,66 @@
+{
+  "series": "SELECT * FROM Experience",
+  "profile_url": "https://www.linkedin.com/in/belal-mohamed-ali/",
+  "editions": [
+    {
+      "id": "semantic-layer",
+      "date": "2027-01-25",
+      "topic": "Semantic models",
+      "question": "What problem does a shared semantic layer solve?",
+      "answer": "It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.",
+      "image": "assets/cards/archive/Jan 2027/2027-01-25-semantic-layer-square.png",
+      "pdf": "assets/cards/archive/Jan 2027/2027-01-25-semantic-layer-square.pdf",
+      "size": "square"
+    },
+    {
+      "id": "average-vs-median",
+      "date": "2027-01-18",
+      "topic": "Statistical pitfalls",
+      "question": "When can an average hide an important pattern?",
+      "answer": "When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.",
+      "image": "assets/cards/archive/Jan 2027/2027-01-18-average-vs-median-portrait.png",
+      "pdf": "assets/cards/archive/Jan 2027/2027-01-18-average-vs-median-portrait.pdf",
+      "size": "portrait"
+    },
+    {
+      "id": "data-quality-keys",
+      "date": "2027-01-11",
+      "topic": "Data quality",
+      "question": "What is a practical first check for a dimension table?",
+      "answer": "Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.",
+      "image": "assets/cards/archive/Jan 2027/2027-01-11-data-quality-keys-square.png",
+      "pdf": "assets/cards/archive/Jan 2027/2027-01-11-data-quality-keys-square.pdf",
+      "size": "square"
+    },
+    {
+      "id": "dax-filter-context",
+      "date": "2027-01-04",
+      "topic": "DAX",
+      "question": "Why can the same DAX measure return different values?",
+      "answer": "A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.",
+      "image": "assets/cards/archive/Jan 2027/2027-01-04-dax-filter-context-portrait.png",
+      "pdf": "assets/cards/archive/Jan 2027/2027-01-04-dax-filter-context-portrait.pdf",
+      "size": "portrait"
+    },
+    {
+      "id": "star-schema-grain",
+      "date": "2027-01-04",
+      "topic": "Dimensional modeling",
+      "question": "What should you define before building a fact table?",
+      "answer": "Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.",
+      "image": "assets/cards/archive/Jan 2027/2027-01-04-star-schema-grain-portrait.png",
+      "pdf": "assets/cards/archive/Jan 2027/2027-01-04-star-schema-grain-portrait.pdf",
+      "size": "portrait"
+    },
+    {
+      "id": "sql-window-functions",
+      "date": "2027-01-01",
+      "topic": "SQL",
+      "question": "When would you use a window function instead of GROUP BY?",
+      "answer": "Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.",
+      "image": "assets/cards/archive/Jan 2027/2027-01-01-sql-window-functions-portrait.png",
+      "pdf": "assets/cards/archive/Jan 2027/2027-01-01-sql-window-functions-portrait.pdf",
+      "size": "portrait"
+    }
+  ]
+}

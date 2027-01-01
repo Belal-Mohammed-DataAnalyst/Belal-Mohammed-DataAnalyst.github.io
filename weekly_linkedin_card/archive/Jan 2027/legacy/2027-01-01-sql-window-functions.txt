@@ -1,0 +1,9 @@
+When would you use a window function instead of GROUP BY?
+
+Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.
+
+Key takeaway: Keep detail rows with OVER(); aggregate rows with GROUP BY.
+
+#BusinessIntelligence #DataAnalytics #SQL #SQLTips
+
+— Belal Mohamed
