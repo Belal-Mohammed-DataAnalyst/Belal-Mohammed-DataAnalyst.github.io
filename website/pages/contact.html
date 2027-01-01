@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Belal Mohamed</title>
+  <meta name="description" content="Contact Belal Mohamed about BI, Power BI, data analysis, reporting and analytics work.">
+  <link rel="canonical" href="{{SITE_URL}}/pages/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Belal Mohamed">
+  <meta property="og:description" content="Discuss a business intelligence, reporting or data analysis project.">
+  <meta property="og:url" content="{{SITE_URL}}/pages/contact.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d94644'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='38' font-family='Arial' font-weight='700' fill='%23111827'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="/#top" aria-label="Belal Mohamed home">BM</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav" hidden>Menu</button>
+    <div class="nav-links" id="primaryNav">
+      <a href="/">Home</a><a href="/pages/about.html">About</a>
+      <a href="/pages/services.html">Services</a><a href="/pages/projects.html">Projects</a>
+      <a href="/pages/skills.html">Skills</a><a href="/pages/experience.html">Experience</a>
+      <a href="/pages/{{SERIES_SLUG}}.html">{{SERIES_TITLE}}</a><a href="/pages/contact.html" aria-current="page">Contact</a>
+    </div>
+  </nav>
+  <main id="main">
+    <section aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h1 class="subpage-title" id="contact-title">Tell me what you need</h1>
+          <p>Share the business question, the data you have and the deadline. I will reply by email.</p>
+          <p class="contact-links">
+            <a href="mailto:mr.belalmohamed.ali@gmail.com">Email</a>
+            <a href="tel:+201151163177">+20 115 116 3177</a>
+            <a href="{{LINKEDIN_PROFILE_URL}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Belal-Mohammed-DataAnalyst" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/assets/documents/Belal_Mohamed_CV.pdf" download>Download CV (PDF)</a>
+          </p>
+        </div>
+        <form id="form" action="https://formspree.io/f/xrpkdrow" method="POST">
+          <p data-fs-success role="status" aria-live="polite"></p>
+          <p data-fs-error role="alert" aria-live="assertive"></p>
+          <label>Name
+            <input name="name" autocomplete="name" data-fs-field required>
+            <span data-fs-error="name"></span>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" data-fs-field required>
+            <span data-fs-error="email"></span>
+          </label>
+          <label>Service needed
+            <select name="service" id="serviceSelect" data-fs-field required></select>
+            <span data-fs-error="service"></span>
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" data-fs-field required></textarea>
+            <span data-fs-error="message"></span>
+          </label>
+          <button class="btn" type="submit" data-fs-submit-btn>Send message</button>
+          <p class="form-note">Your message will be sent through Formspree. Please do not include sensitive information.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><p>© <span id="currentYear"></span> Belal Mohamed · Cairo, Egypt</p><a href="/#top">Home</a></footer>
+  <script src="/data/services.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    window.formspree = window.formspree || function () {
+      (window.formspree.q = window.formspree.q || []).push(arguments);
+    };
+    window.formspree('initForm', { formElement: '#form', formId: 'xrpkdrow' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>

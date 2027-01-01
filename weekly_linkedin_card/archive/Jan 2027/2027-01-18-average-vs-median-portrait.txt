@@ -1,0 +1,18 @@
+When can an average hide an important pattern?
+
+When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.
+
+How to think about it:
+1. Inspect the distribution and look for skew or extreme observations.
+2. Compare the mean with the median; a large gap can signal that the mean does not represent a typical case.
+3. Show spread or segments when a single summary would hide useful variation.
+
+BI example: A few very large transaction values can pull up average order value; the median helps describe a more typical order.
+
+Takeaway: Choose a summary that matches the shape of the data and the decision.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #Statistics #Analytics
+
+— Belal Mohamed

@@ -1,0 +1,9 @@
+What should you define before building a fact table?
+
+Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.
+
+Key takeaway: One fact row should have one clearly stated meaning.
+
+#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse
+
+— Belal Mohamed

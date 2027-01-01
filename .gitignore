@@ -1,7 +1,24 @@
 .DS_Store
 Thumbs.db
 
-# Local Python data and bytecode
+# Python environments, bytecode, and temporary files
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-/projects/python/*/data/raw/
+*.tmp
+
+# Local website builds and generated scratch renders
+/site-dist/
+/dist/
+website/.build/
+weekly_linkedin_card/**/renders/
+weekly_linkedin_card/**/tmp/
+
+# Browser profiles and downloaded automation runtimes
+browser-profile/
+playwright/.cache/
+ms-playwright/
+
+# Local project source data
+/website/projects/python/*/data/raw/
