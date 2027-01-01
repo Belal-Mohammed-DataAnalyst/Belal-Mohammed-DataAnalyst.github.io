@@ -1,6 +1,6 @@
 # AI Instructions for This Repository
 
-These rules apply to every AI assistant and agent working in this repository. Read this file, the latest entry in `AI_SESSION_LOG.md`, and `AI_MISTAKES_AND_LESSONS.md` before doing any work. The first repository file to read must be `AI_MISTAKES_AND_LESSONS.md`; then read this file and the latest session-log entry. If any of these files is missing, do not invent its contents; note the missing file and restore or create it as part of the requested work.
+These rules apply to every AI assistant and agent working in this repository. Read `AI_MISTAKES_AND_LESSONS.md` first, then this file, then the latest entry in `AI_SESSION_LOG.md`, and then `AI_GOAL_AND_PLAN.md`. If a required file is missing, note the missing file and restore or create it as part of the requested work.
 
 ## Hard safety rules
 
@@ -12,7 +12,7 @@ These rules apply to every AI assistant and agent working in this repository. Re
 
 ## Required workflow
 
-1. Before doing any work, read `AI_MISTAKES_AND_LESSONS.md` first, then this file, then the latest entry in `AI_SESSION_LOG.md`.
+1. Before doing any work, read `AI_MISTAKES_AND_LESSONS.md`, then this file, then the latest entry in `AI_SESSION_LOG.md`, and then `AI_GOAL_AND_PLAN.md`.
 2. State a short plan before editing files.
 3. Make only the requested changes. Do not stage, commit, push, publish, deploy, or rewrite history. Follow the existing approval rule for other destructive actions.
 4. Validate the changes with the applicable existing lint, build, or test commands; report what ran and its result.
@@ -33,3 +33,12 @@ Every AI session must append an entry to `AI_SESSION_LOG.md` using its template.
 ## Mistakes and lessons
 
 Every mistake, failed command, wrong assumption, or user correction must be appended to `AI_MISTAKES_AND_LESSONS.md`, including what went wrong, why it happened, and how to avoid it next time. Read the file before beginning work and apply its lessons. Preserve existing entries.
+
+## Website goal and standards
+
+- Use `AI_GOAL_AND_PLAN.md` as the source of truth for the portfolio goal, status, roadmap, protected brand/contact details, and validation checklist.
+- Preserve Belal's name, contact details, configured Formspree endpoint, canonical URL, and existing working link destinations unless he explicitly requests a change.
+- Use semantic, maintainable HTML, CSS, and JavaScript. Keep the static site responsive, accessible to keyboard and screen-reader users, fast-loading, and respectful of reduced-motion preferences.
+- Do not invent or exaggerate clients, outcomes, metrics, testimonials, certifications, dashboard screenshots, or live report links.
+- Before editing, inspect the target files and current worktree; show a diff before removing or overwriting existing content.
+- Before finishing, validate changed links/assets and JavaScript syntax; run focused Python tests if Python project code changes; review the final diff and append the required logs.

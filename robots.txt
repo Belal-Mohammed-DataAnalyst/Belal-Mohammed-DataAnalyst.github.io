@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://belal-mohammed-dataanalyst.github.io/Belal_Mohamed.github.io/sitemap.xml
+Sitemap: https://belal-mohammed-dataanalyst.github.io/sitemap.xml
