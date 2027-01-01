@@ -1,0 +1,18 @@
+What is a practical first check for a dimension table?
+
+Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.
+
+How to think about it:
+1. Confirm the intended grain and identify the dimension's key.
+2. Check that every key is populated and occurs only once.
+3. Investigate duplicates before joining facts, because they can multiply matches.
+
+BI example: Before joining orders to customers, verify that each customer key maps to one active customer row for the chosen model design.
+
+Takeaway: Test key uniqueness before trusting downstream totals.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #DataQuality #DataGovernance
+
+— Belal Mohamed

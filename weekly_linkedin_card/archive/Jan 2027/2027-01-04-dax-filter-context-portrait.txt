@@ -1,0 +1,18 @@
+Why can the same DAX measure return different values?
+
+A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.
+
+How to think about it:
+1. A measure is evaluated for the current visual cell, not in isolation.
+2. Slicers, row and column fields, and model relationships shape that cell's filters.
+3. CALCULATE can add, remove, or change filters before the measure is evaluated.
+
+BI example: In a matrix by region and month, a sales measure is recalculated for each region-month combination and for the filters selected on the page.
+
+Takeaway: When a result surprises you, inspect the active filters and relationships.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #PowerBI #DAX
+
+— Belal Mohamed

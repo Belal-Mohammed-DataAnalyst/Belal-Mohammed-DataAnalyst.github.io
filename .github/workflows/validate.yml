@@ -1,0 +1,40 @@
+name: Validate website and weekly card generator
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/**"
+      - ".github/governance/**"
+      - ".github/copilot-instructions.md"
+      - "website/**"
+      - "weekly_linkedin_card/**"
+      - ".gitignore"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install card generator dependency
+        run: python -m pip install -r weekly_linkedin_card/requirements.txt
+
+      - name: Run card generator tests
+        run: python -m unittest discover -s weekly_linkedin_card/tests -v
+
+      - name: Build and validate website
+        run: |
+          python website/build.py --output "$RUNNER_TEMP/site"
+          python website/validate.py "$RUNNER_TEMP/site"

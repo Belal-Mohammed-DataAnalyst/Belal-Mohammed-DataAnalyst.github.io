@@ -1,0 +1,28 @@
+﻿Edition date,Topic,Question hook,Plain-language answer,Card image (relative path),Copy-ready caption,Hashtags,Review status
+2027-01-01,SQL,When would you use a window function instead of GROUP BY?,"Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.",archive/2027-01-01-sql-window-functions.png,"When would you use a window function instead of GROUP BY?
+
+Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.
+
+Key takeaway: Keep detail rows with OVER(); aggregate rows with GROUP BY.
+
+#BusinessIntelligence #DataAnalytics #SQL #SQLTips
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #SQL #SQLTips,Ready for review
+2027-01-04,Dimensional modeling,What should you define before building a fact table?,Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.,archive/2027-01-04-star-schema-grain.png,"What should you define before building a fact table?
+
+Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.
+
+Key takeaway: One fact row should have one clearly stated meaning.
+
+#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse,Ready for review
+2027-01-04,DAX,Why can the same DAX measure return different values?,"A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.",archive/2027-01-04-dax-filter-context.png,"Why can the same DAX measure return different values?
+
+A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.
+
+Key takeaway: When a result surprises you, inspect the active filters and relationships.
+
+#BusinessIntelligence #DataAnalytics #PowerBI #DAX
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #PowerBI #DAX,Ready for review

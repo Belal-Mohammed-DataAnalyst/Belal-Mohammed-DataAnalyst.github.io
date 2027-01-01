@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SERIES_TITLE}} | Belal Mohamed</title>
+  <meta name="description" content="Weekly BI, SQL, and data analytics questions—answered simply. Practical examples from Belal Mohamed.">
+  <link rel="canonical" href="{{SITE_URL}}/pages/{{SERIES_SLUG}}.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{SERIES_TITLE}} | Belal Mohamed">
+  <meta property="og:description" content="Weekly BI, SQL, and data analytics questions—answered simply.">
+  <meta property="og:url" content="{{SITE_URL}}/pages/{{SERIES_SLUG}}.html">
+  <meta property="og:image" content="{{SITE_URL}}/assets/images/photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d94644'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='38' font-family='Arial' font-weight='700' fill='%23111827'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="/#top" aria-label="Belal Mohamed home">BM</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav" hidden>Menu</button>
+    <div class="nav-links" id="primaryNav">
+      <a href="/">Home</a><a href="/pages/about.html">About</a>
+      <a href="/pages/services.html">Services</a><a href="/pages/projects.html">Projects</a>
+      <a href="/pages/skills.html">Skills</a><a href="/pages/experience.html">Experience</a>
+      <a href="/pages/{{SERIES_SLUG}}.html" aria-current="page">{{SERIES_TITLE}}</a><a href="/pages/contact.html">Contact</a>
+    </div>
+  </nav>
+  <main id="main">
+    <section aria-labelledby="series-title">
+      <div class="section-heading">
+        <p class="eyebrow">Weekly BI series</p>
+        <h1 class="series-title" id="series-title" aria-label="{{SERIES_TITLE}}"><span class="series-query">{{SERIES_QUERY}}</span><span class="series-experience">{{SERIES_NAME}}</span></h1>
+        <p>Weekly BI, SQL, and data analytics questions—answered simply.</p>
+      </div>
+      <p id="weeklyStatus" class="note" role="status" aria-live="polite">Loading the latest edition...</p>
+      <div id="weeklyLatest" class="weekly-latest"></div>
+      <div class="weekly-archive">
+        <h2>Past editions</h2>
+        <div id="weeklyArchive"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>© <span id="currentYear"></span> Belal Mohamed · Cairo, Egypt</p><a href="/#top">Home</a></footer>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/archive.js"></script>
+</body>
+</html>

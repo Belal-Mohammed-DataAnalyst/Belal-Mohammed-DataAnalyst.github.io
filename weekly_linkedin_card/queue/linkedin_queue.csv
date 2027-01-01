@@ -1,0 +1,109 @@
+﻿Week / Date,Topic,Question,Simple Answer,LinkedIn Caption (Copy/Paste),Hashtags,PDF Path,PNG Path,Status
+2027-01-01,SQL,When would you use a window function instead of GROUP BY?,"Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.","When would you use a window function instead of GROUP BY?
+
+Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.
+
+How to think about it:
+1. A window function evaluates related rows without removing the current row.
+2. Use PARTITION BY to define groups and ORDER BY to define sequence inside OVER(...).
+3. Choose GROUP BY when the result should collapse to one row per group.
+
+BI example: For daily sales, keep each order visible and calculate a running total by date. A monthly summary can then use GROUP BY when row-level detail is no longer needed.
+
+Takeaway: Keep detail rows with OVER(); aggregate rows with GROUP BY.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #SQL #SQLTips
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #SQL #SQLTips,archive/Jan 2027/2027-01-01-sql-window-functions-portrait.pdf,archive/Jan 2027/2027-01-01-sql-window-functions-portrait.png,Ready for review
+2027-01-04,Dimensional modeling,What should you define before building a fact table?,Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.,"What should you define before building a fact table?
+
+Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.
+
+How to think about it:
+1. Write one sentence describing exactly what a fact row represents.
+2. Choose measures and dimension keys that are valid at that same level.
+3. Test joins for duplicate keys that could multiply fact rows.
+
+BI example: If one row represents an order line, sales amount belongs at order-line grain; joining a customer table should not create extra order lines.
+
+Takeaway: One fact row should have one clearly stated meaning.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse,archive/Jan 2027/2027-01-04-star-schema-grain-portrait.pdf,archive/Jan 2027/2027-01-04-star-schema-grain-portrait.png,Ready for review
+2027-01-04,DAX,Why can the same DAX measure return different values?,"A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.","Why can the same DAX measure return different values?
+
+A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.
+
+How to think about it:
+1. A measure is evaluated for the current visual cell, not in isolation.
+2. Slicers, row and column fields, and model relationships shape that cell's filters.
+3. CALCULATE can add, remove, or change filters before the measure is evaluated.
+
+BI example: In a matrix by region and month, a sales measure is recalculated for each region-month combination and for the filters selected on the page.
+
+Takeaway: When a result surprises you, inspect the active filters and relationships.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #PowerBI #DAX
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #PowerBI #DAX,archive/Jan 2027/2027-01-04-dax-filter-context-portrait.pdf,archive/Jan 2027/2027-01-04-dax-filter-context-portrait.png,Ready for review
+2027-01-11,Data quality,What is a practical first check for a dimension table?,"Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.","What is a practical first check for a dimension table?
+
+Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.
+
+How to think about it:
+1. Confirm the intended grain and identify the dimension's key.
+2. Check that every key is populated and occurs only once.
+3. Investigate duplicates before joining facts, because they can multiply matches.
+
+BI example: Before joining orders to customers, verify that each customer key maps to one active customer row for the chosen model design.
+
+Takeaway: Test key uniqueness before trusting downstream totals.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #DataQuality #DataGovernance
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #DataQuality #DataGovernance,archive/Jan 2027/2027-01-11-data-quality-keys-square.pdf,archive/Jan 2027/2027-01-11-data-quality-keys-square.png,Ready for review
+2027-01-18,Statistical pitfalls,When can an average hide an important pattern?,"When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.","When can an average hide an important pattern?
+
+When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.
+
+How to think about it:
+1. Inspect the distribution and look for skew or extreme observations.
+2. Compare the mean with the median; a large gap can signal that the mean does not represent a typical case.
+3. Show spread or segments when a single summary would hide useful variation.
+
+BI example: A few very large transaction values can pull up average order value; the median helps describe a more typical order.
+
+Takeaway: Choose a summary that matches the shape of the data and the decision.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #Statistics #Analytics
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #Statistics #Analytics,archive/Jan 2027/2027-01-18-average-vs-median-portrait.pdf,archive/Jan 2027/2027-01-18-average-vs-median-portrait.png,Ready for review
+2027-01-25,Semantic models,What problem does a shared semantic layer solve?,"It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.","What problem does a shared semantic layer solve?
+
+It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.
+
+How to think about it:
+1. Centralize agreed business definitions, relationships, and reusable measures.
+2. Expose those definitions consistently to reports and analysts.
+3. Assign ownership and validate the underlying data; a semantic layer does not replace either.
+
+BI example: If teams share one documented definition of 'active customer', their dashboards can use the same inclusion rules instead of recreating them.
+
+Takeaway: Define a metric once, document it, and reuse it consistently.
+
+Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
+
+#BusinessIntelligence #DataAnalytics #SemanticLayer #PowerBI
+
+— Belal Mohamed",#BusinessIntelligence #DataAnalytics #SemanticLayer #PowerBI,archive/Jan 2027/2027-01-25-semantic-layer-square.pdf,archive/Jan 2027/2027-01-25-semantic-layer-square.png,Ready for review
