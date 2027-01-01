@@ -163,3 +163,9 @@ This file was created with the repository's AI guidance and session log to provi
 - **What went wrong:** An initial combined patch applied the config hunk but failed to match the test file; two follow-up instruction patches also used mismatched context. One ripgrep audit pointed to a misspelled, nonexistent repository path.
 - **Why it happened:** The patches relied on guessed surrounding text, and the search path was manually reconstructed incorrectly.
 - **How to avoid it next time:** Inspect the current file after any partial patch, retry only the remaining exact hunk, and copy the confirmed repository path from the environment rather than reconstructing it.
+
+### 2027-01-01 20:15:22 +02:00 — Read and patched outdated root-level log paths
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace file viewer and apply_patch
+- **What went wrong:** After the branch history showed that the AI logs had moved into `.github/governance/`, I first attempted to patch their deleted root-level paths. Two file-view attempts also used invalid line ranges.
+- **Why it happened:** I relied on earlier file locations and assumed the viewer supported negative/end-relative ranges without checking the current tracked layout.
+- **How to avoid it next time:** Reconfirm current file paths after inspecting branch changes, and use valid positive line ranges before requesting partial file views.
