@@ -1,5 +1,7 @@
 const $ = id => document.getElementById(id);
 
+$('currentYear').textContent = new Date().getFullYear();
+
 $('serviceList').innerHTML = services.map(([name, problem, result]) => `
   <article>
     <h3>${name}</h3>
@@ -25,7 +27,7 @@ function show(tool) {
         <p><b>Problem:</b> ${project.problem}</p>
         <p><b>Approach:</b> ${project.approach || 'Project details coming soon.'}</p>
         <p><b>Result:</b> ${project.result || 'Outcome details coming soon.'}</p>
-        ${project.link ? `<a href="${project.link}">View project</a>` : ''}
+        ${project.link ? `<a href="${project.link}">Read case study and source</a>` : ''}
       </article>
     `).join('');
   [...$('filters').children].forEach(button =>

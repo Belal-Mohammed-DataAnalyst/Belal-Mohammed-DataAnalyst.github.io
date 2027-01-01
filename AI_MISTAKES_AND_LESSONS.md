@@ -55,3 +55,15 @@ This file was created with the repository's AI guidance and session log to provi
 - **What went wrong:** The previous turn reported strengthening the no-Git-write instructions, but those edits were absent when this turn reread the repository files.
 - **Why it happened:** The changes were local and uncommitted and did not persist into the current checkout.
 - **How to avoid it next time:** Re-read files in the current checkout before relying on edits from a prior turn; record only changes actually present. The policy is reapplied here, without staging or publishing it.
+
+### 2027-01-01 04:23:56 +02:00 — Edited an alternate checkout instead of the IDE repository
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell, workspace file viewer, and apply_patch
+- **What went wrong:** The initial portfolio edits were made under `D:\Mywebsite\Belal_Mohamed.github.io`, while the IDE repository at `D:\Website GitRepo\Belal_Mohamed.github.io` remained clean and showed no changes to commit.
+- **Why it happened:** I followed the task's requested path without comparing it to the active IDE checkout and verifying which Git worktree the user was viewing.
+- **How to avoid it next time:** Compare the requested path, IDE workspace, and `git rev-parse --show-toplevel` before editing; verify `git status --short` in the intended worktree afterward.
+
+### 2027-01-01 04:23:56 +02:00 — The outer workspace had no Git HEAD
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell and Git
+- **What went wrong:** `git -C D:\Mywebsite rev-parse HEAD` failed because the outer workspace's `.git` directory has no `HEAD` revision.
+- **Why it happened:** I treated an outer workspace folder containing a `.git` directory as a committed repository before confirming its state.
+- **How to avoid it next time:** Verify the repository root and that `HEAD` resolves before treating a directory as the target worktree; inspect nested repositories separately.

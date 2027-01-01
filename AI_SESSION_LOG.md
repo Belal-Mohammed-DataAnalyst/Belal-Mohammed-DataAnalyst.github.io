@@ -75,3 +75,11 @@ Append one entry at the end of this file for every AI session. Keep existing ent
 - **Commands run:** Read repository instructions and latest session log; searched public GitHub users and repositories. No shell or Git commands were run.
 - **Outcome:** Confirmed the account login is `Belal-Mohammed-DataAnalyst` and the repository is `Belal_Mohamed.github.io`; the corresponding main-site repository name is `Belal-Mohammed-DataAnalyst.github.io`. No GitHub write or repository rename was performed.
 - **Unresolved issues:** The repository owner must rename it under GitHub Settings > General; this environment's available GitHub tools are read-only.
+
+### 2027-01-01 04:23:56 +02:00
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell, Python, VS Code diagnostics, Git read-only inspection, and apply_patch
+- **Task requested:** Make portfolio improvements visible in the IDE repository after the user reported no changes were available to commit.
+- **Files changed:** `AI_GOAL_AND_PLAN.md`, `AI_INSTRUCTIONS.md`, `.github/copilot-instructions.md`, `README.md`, `index.html`, `script.js`, `robots.txt`, `sitemap.xml`, `AI_MISTAKES_AND_LESSONS.md`, `AI_SESSION_LOG.md`.
+- **Commands run:** Compared the IDE worktree at `D:\Website GitRepo\Belal_Mohamed.github.io` with `D:\Mywebsite`; read the current checkout's repository guidance; inspected the target site and CV assets. The outer `D:\Mywebsite` Git root had no resolvable `HEAD`. Python verified 23 local HTML references and 20 unique IDs, with no broken local links, and confirmed the canonical, Open Graph, JSON-LD, sitemap, and robots URLs agree. `git -c core.whitespace=cr-at-eol diff --check` passed; VS Code diagnostics for `script.js` returned no entries.
+- **Outcome:** Applied the site positioning and root-URL corrections, updated the AI goal and workflow instructions, and added the missing goal plan in the IDE checkout. All changes remain local and unstaged; no Git write or publish action was performed.
+- **Unresolved issues:** The earlier separate checkout at `D:\Mywebsite\Belal_Mohamed.github.io` still contains its own local modifications; I left it untouched. The published root page remains older until the user manually commits and publishes the intended checkout. Dashboard proof and confirmation of CV/impact claims remain outstanding.
