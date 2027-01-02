@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Selected Projects | Belal Mohamed</title>
-  <meta name="description" content="Selected Power BI case studies and reproducible Python data analyses by Belal Mohamed.">
-  <link rel="canonical" href="{{SITE_URL}}/pages/projects.html">
+  <title>Projects &amp; Services | Belal Mohamed</title>
+  <meta name="description" content="Selected Power BI and Python projects plus BI, reporting and analytics services from Belal Mohamed.">
+  <link rel="canonical" href="{{SITE_URL}}/projects-services.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Selected Projects | Belal Mohamed">
-  <meta property="og:description" content="Explore sample Power BI case studies and reproducible Python analyses.">
-  <meta property="og:url" content="{{SITE_URL}}/pages/projects.html">
+  <meta property="og:title" content="Projects &amp; Services | Belal Mohamed">
+  <meta property="og:description" content="Explore BI case studies, reproducible analyses and services.">
+  <meta property="og:url" content="{{SITE_URL}}/projects-services.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d94644'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='38' font-family='Arial' font-weight='700' fill='%23111827'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
@@ -19,26 +19,37 @@
     <a class="brand" href="/#top" aria-label="Belal Mohamed home">BM</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav" hidden>Menu</button>
     <div class="nav-links" id="primaryNav">
-      <a href="/">Home</a><a href="/pages/about.html">About</a>
-      <a href="/pages/services.html">Services</a><a href="/pages/projects.html" aria-current="page">Projects</a>
-      <a href="/pages/skills.html">Skills</a><a href="/pages/experience.html">Experience</a>
-      <a href="/pages/{{SERIES_SLUG}}.html">{{SERIES_TITLE}}</a><a href="/pages/contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/skills-experience.html">Experience</a>
+      <a href="/projects-services.html" aria-current="page">Projects</a>
+      <a href="/blog-contact.html">My Blog</a>
+      <a href="/contact.html">Contact Me</a>
     </div>
   </nav>
   <main id="main">
-    <section aria-labelledby="page-title">
+    <section aria-labelledby="projects-title">
       <div class="section-heading">
         <p class="eyebrow">Portfolio</p>
-        <h1 class="subpage-title" id="page-title">Selected work</h1>
+        <h1 class="subpage-title" id="projects-title">Projects &amp; Services</h1>
         <p>Explore sample Power BI case studies with DAX, Power Query and SQL assets, plus reproducible Python analyses. Validated Power BI dashboards and live report links are not available yet.</p>
       </div>
       <div id="filters" class="filters" aria-label="Filter projects"></div>
       <div id="projectList" class="grid project-grid"></div>
       <noscript><p class="note">Project filters require JavaScript. You can browse the source and case studies in the <a href="/projects/README.md">project index</a>.</p></noscript>
     </section>
+    <section aria-labelledby="services-title">
+      <div class="section-heading">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">BI and analytics support</h2>
+        <p>Practical analytics and BI support, from the first data question to a maintained report.</p>
+      </div>
+      <div id="serviceList" class="grid cards"></div>
+      <p class="page-cta"><a class="btn" href="/contact.html">Discuss a project</a></p>
+    </section>
   </main>
-  <footer><p>© <span id="currentYear"></span> Belal Mohamed · Cairo, Egypt</p><a href="/#top">Home</a></footer>
+  <footer><p>© <span id="currentYear"></span> Belal Mohamed · Cairo, Egypt</p><a href="/">Home &amp; About Me</a></footer>
   <script src="/data/projects.js"></script>
+  <script src="/data/services.js"></script>
   <script src="/assets/js/site.js"></script>
 </body>
 </html>

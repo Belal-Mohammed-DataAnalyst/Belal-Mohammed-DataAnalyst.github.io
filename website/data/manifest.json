@@ -1,6 +1,9 @@
 {
+  "author": "Belal Mohammed",
+  "role": "Senior BI Developer & Data Analyst",
   "series": "SELECT * FROM Experience",
   "profile_url": "https://www.linkedin.com/in/belal-mohamed-ali/",
+  "website_url": "https://belal-mohammed-dataanalyst.github.io/",
   "editions": [
     {
       "id": "semantic-layer",

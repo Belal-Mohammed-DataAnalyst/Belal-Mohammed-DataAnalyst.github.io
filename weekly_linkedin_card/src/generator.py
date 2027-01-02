@@ -4,11 +4,14 @@ from pathlib import Path
 from typing import Iterable
 
 from weekly_linkedin_card.config import (
+    BRAND_NAME,
+    BRAND_ROLE,
     HISTORY_FILE,
     LINKEDIN_PROFILE_URL,
     PACKAGE_DIR,
     SERIES_TITLE,
     SITE_MANIFEST,
+    WEBSITE_URL,
 )
 from weekly_linkedin_card.data.questions import Question
 
@@ -81,8 +84,11 @@ def update_site_feed(history: dict, path: Path = SITE_MANIFEST) -> None:
     _write_json(
         path,
         {
+            "author": BRAND_NAME,
+            "role": BRAND_ROLE,
             "series": SERIES_TITLE,
             "profile_url": LINKEDIN_PROFILE_URL,
+            "website_url": WEBSITE_URL,
             "editions": editions,
         },
     )

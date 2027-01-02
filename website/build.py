@@ -16,7 +16,6 @@ sys.path.insert(0, str(REPO_ROOT))
 from weekly_linkedin_card.config import (  # noqa: E402
     ARCHIVE_DIR,
     LINKEDIN_PROFILE_URL,
-    SERIES_SLUG,
     SERIES_TITLE,
     SITE_URL,
 )
@@ -83,14 +82,8 @@ def build(output: Path | None = None) -> Path:
                 _edition_file(output, asset_path)
     _write_json_atomic(manifest_path, manifest)
 
-    series_query, separator, series_name = SERIES_TITLE.rpartition(" ")
-    if not separator or not series_query or not series_name:
-        raise ValueError(f"Series title must contain a query and name: {SERIES_TITLE}")
     replacements = {
         "{{SERIES_TITLE}}": SERIES_TITLE,
-        "{{SERIES_SLUG}}": SERIES_SLUG,
-        "{{SERIES_QUERY}}": series_query,
-        "{{SERIES_NAME}}": series_name,
         "{{LINKEDIN_PROFILE_URL}}": LINKEDIN_PROFILE_URL,
         "{{SITE_URL}}": SITE_URL,
     }
@@ -103,11 +96,6 @@ def build(output: Path | None = None) -> Path:
             raise ValueError(f"Unexpanded website placeholder in {page}")
         page.write_text(content, encoding="utf-8", newline="\n")
 
-    series_template = output / "pages" / "series-template.html"
-    series_page = output / "pages" / f"{SERIES_SLUG}.html"
-    if not series_template.is_file() or series_page.exists():
-        raise FileNotFoundError(f"Series page template or target is invalid: {series_page}")
-    series_template.replace(series_page)
     for metadata_file in (output / "sitemap.xml", output / "robots.txt"):
         content = metadata_file.read_text(encoding="utf-8")
         for placeholder, value in replacements.items():

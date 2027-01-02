@@ -5,12 +5,34 @@ import tempfile
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from weekly_linkedin_card.data.questions import Question
-from weekly_linkedin_card.config import QUEUE_CSV, QUEUE_XLSX
+from weekly_linkedin_card.config import (
+    LINKEDIN_PROFILE_URL,
+    QUEUE_CSV,
+    QUEUE_XLSX,
+    WEBSITE_URL,
+)
+from weekly_linkedin_card.data.questions import QUESTIONS, Question, topic_definition, topic_label
+from weekly_linkedin_card.src.renderer import edition_label
 from weekly_linkedin_card.src.caption import create_hashtags
 
 
 FIELDS = (
+    "Topic",
+    "Week_Label",
+    "Question",
+    "Answer",
+    "Key_Definition_Heading",
+    "Key_Definition",
+    "Key_Takeaway",
+    "LinkedIn_URL",
+    "Website_URL",
+    "PDF_Path",
+    "PNG_Path",
+    "LinkedIn Caption (Copy/Paste)",
+    "Hashtags",
+    "Status",
+)
+LEGACY_FIELDS = (
     "Week / Date",
     "Topic",
     "Question",
@@ -40,26 +62,92 @@ def log_card(
     csv_path: Path = QUEUE_CSV,
     xlsx_path: Path = QUEUE_XLSX,
 ) -> None:
-    row = {
-        "Week / Date": edition_date.isoformat(),
-        "Topic": question.topic,
-        "Question": question.question,
-        "Simple Answer": question.answer,
-        "LinkedIn Caption (Copy/Paste)": caption,
-        "Hashtags": create_hashtags(question),
-        "PDF Path": pdf_path,
-        "PNG Path": png_path,
-        "Status": "Ready for review",
-    }
+    row = _queue_row(
+        question,
+        edition_date,
+        pdf_path,
+        png_path,
+        caption,
+        create_hashtags(question),
+        "Ready for review",
+    )
     rows = _read_rows(csv_path)
-    if not any(
-        existing["Week / Date"] == row["Week / Date"]
-        and existing["PDF Path"] == row["PDF Path"]
-        for existing in rows
-    ):
+    matching_row = next(
+        (
+            index
+            for index, existing in enumerate(rows)
+            if existing["Week_Label"] == row["Week_Label"]
+            and existing["PDF_Path"] == row["PDF_Path"]
+        ),
+        None,
+    )
+    if matching_row is None:
         rows.append(row)
+    else:
+        rows[matching_row] = row
     _write_csv(rows, csv_path)
     _write_xlsx(rows, xlsx_path)
+
+
+def _queue_row(
+    question: Question,
+    edition_date: date,
+    pdf_path: str,
+    png_path: str,
+    caption: str,
+    hashtags: str,
+    status: str,
+) -> dict[str, str]:
+    definition_heading, definition = topic_definition(question.topic)
+    return {
+        "Topic": topic_label(question.topic),
+        "Week_Label": edition_label(edition_date),
+        "Question": question.question,
+        "Answer": question.answer,
+        "Key_Definition_Heading": definition_heading,
+        "Key_Definition": definition,
+        "Key_Takeaway": question.takeaway,
+        "LinkedIn_URL": LINKEDIN_PROFILE_URL,
+        "Website_URL": WEBSITE_URL,
+        "PDF_Path": pdf_path,
+        "PNG_Path": png_path,
+        "LinkedIn Caption (Copy/Paste)": caption,
+        "Hashtags": hashtags,
+        "Status": status,
+    }
+
+
+def _migrate_legacy_row(row: dict[str, str]) -> dict[str, str]:
+    question = next(
+        (
+            item
+            for item in QUESTIONS
+            if item.topic == row["Topic"]
+            and item.question == row["Question"]
+            and item.answer == row["Simple Answer"]
+        ),
+        None,
+    )
+    if question is None:
+        raise ValueError(
+            "Legacy queue row does not match a question in the card bank: "
+            f"{row.get('Question', '(missing question)')}"
+        )
+    try:
+        edition_date = date.fromisoformat(row["Week / Date"])
+    except ValueError as error:
+        raise ValueError(
+            f"Legacy queue row has an invalid Week / Date: {row['Week / Date']!r}"
+        ) from error
+    return _queue_row(
+        question,
+        edition_date,
+        row["PDF Path"],
+        row["PNG Path"],
+        row["LinkedIn Caption (Copy/Paste)"],
+        row["Hashtags"],
+        row["Status"],
+    )
 
 
 def _read_rows(path: Path) -> list[dict[str, str]]:
@@ -67,9 +155,12 @@ def _read_rows(path: Path) -> list[dict[str, str]]:
         return []
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
-        if tuple(reader.fieldnames or ()) != FIELDS:
-            raise ValueError(f"Queue CSV has unexpected columns: {path}")
-        return list(reader)
+        headers = tuple(reader.fieldnames or ())
+        if headers == FIELDS:
+            return list(reader)
+        if headers == LEGACY_FIELDS:
+            return [_migrate_legacy_row(row) for row in reader]
+        raise ValueError(f"Queue CSV has unexpected columns: {path}")
 
 
 def _write_csv(rows: list[dict[str, str]], path: Path) -> None:
@@ -111,7 +202,7 @@ def _worksheet_xml(rows: list[dict[str, str]]) -> bytes:
         {"ySplit": "1", "topLeftCell": "A2", "activePane": "bottomLeft", "state": "frozen"},
     )
     ET.SubElement(sheet, _tag(sheet, "sheetFormatPr"), {"defaultRowHeight": "18"})
-    widths = (17, 24, 56, 64, 80, 38, 50, 50, 20)
+    widths = (24, 24, 56, 64, 34, 100, 60, 48, 48, 52, 52, 80, 38, 20)
     columns = ET.SubElement(sheet, _tag(sheet, "cols"))
     for index, width in enumerate(widths, start=1):
         ET.SubElement(
@@ -137,7 +228,11 @@ def _worksheet_xml(rows: list[dict[str, str]]) -> bytes:
             text = ET.SubElement(inline, _tag(sheet, "t"), {f"{{{_XML_NS}}}space": "preserve"})
             text.text = str(value)
     last_row = len(all_rows)
-    ET.SubElement(sheet, _tag(sheet, "autoFilter"), {"ref": f"A1:I{last_row}"})
+    ET.SubElement(
+        sheet,
+        _tag(sheet, "autoFilter"),
+        {"ref": f"A1:{_column_name(len(FIELDS))}{last_row}"},
+    )
     return ET.tostring(sheet, encoding="utf-8", xml_declaration=True)
 
 

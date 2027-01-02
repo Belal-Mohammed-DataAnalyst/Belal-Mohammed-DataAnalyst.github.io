@@ -8,16 +8,16 @@ WEBSITE_DIR = REPO_ROOT / "website"
 STYLESHEET = WEBSITE_DIR / "assets" / "css" / "styles.css"
 ARCHIVE_DIR = PACKAGE_DIR / "archive"
 DATA_DIR = PACKAGE_DIR / "data"
-HISTORY_FILE = DATA_DIR / "history.json"
 SITE_MANIFEST = WEBSITE_DIR / "data" / "manifest.json"
 QUEUE_DIR = PACKAGE_DIR / "queue"
+HISTORY_FILE = QUEUE_DIR / "history.json"
 QUEUE_CSV = QUEUE_DIR / "linkedin_queue.csv"
 QUEUE_XLSX = QUEUE_DIR / "linkedin_queue.xlsx"
 
 LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/belal-mohamed-ali/"
 SERIES_TITLE = "SELECT * FROM Experience"
-SERIES_SLUG = "select-from-experience"
 SITE_URL = "https://belal-mohammed-dataanalyst.github.io"
+WEBSITE_URL = f"{SITE_URL}/"
 MAX_OUTPUT_BYTES = 8_000_000
 SIZE_PRESETS = {
     "square": (1080, 1080),
@@ -59,5 +59,5 @@ def load_theme_tokens(stylesheet: Path = STYLESHEET) -> dict[str, str]:
 
 THEME = load_theme_tokens()
 
-BRAND_NAME = "Belal Mohamed"
+BRAND_NAME = "Belal Mohammed"
 BRAND_ROLE = "Senior BI Developer & Data Analyst"

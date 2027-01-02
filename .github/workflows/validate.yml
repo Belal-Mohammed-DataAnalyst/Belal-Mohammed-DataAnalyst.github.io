@@ -4,6 +4,13 @@ on:
   pull_request:
     branches:
       - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - labeled
+      - unlabeled
     paths:
       - ".github/workflows/**"
       - ".github/governance/**"
@@ -15,13 +22,44 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Require manual approval label for website changes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pullRequest = context.payload.pull_request;
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pullRequest.number,
+            });
+            const websiteFiles = files.filter(({ filename }) =>
+              filename.startsWith("website/") &&
+              filename !== "website/data/manifest.json"
+            );
+            if (websiteFiles.length === 0) {
+              core.info("No website presentation or route files changed.");
+              return;
+            }
+            const approvalLabel = "website-change-approved";
+            const labels = (pullRequest.labels || []).map(({ name }) => name);
+            if (!labels.includes(approvalLabel)) {
+              core.setFailed(
+                `Website changes require a separate manual PR with the ${approvalLabel} label.`
+              );
+              return;
+            }
+            core.info(`Manual website approval label found for ${websiteFiles.length} file(s).`);
 
       - name: Set up Python
         uses: actions/setup-python@v5

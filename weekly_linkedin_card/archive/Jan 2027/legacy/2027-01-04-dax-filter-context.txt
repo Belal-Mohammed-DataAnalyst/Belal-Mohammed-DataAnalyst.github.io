@@ -6,4 +6,4 @@ Key takeaway: When a result surprises you, inspect the active filters and relati
 
 #BusinessIntelligence #DataAnalytics #PowerBI #DAX
 
-— Belal Mohamed
+— Belal Mohammed

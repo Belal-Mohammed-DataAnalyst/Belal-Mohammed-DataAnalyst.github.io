@@ -1,25 +1,28 @@
 # Weekly LinkedIn BI Card Generator
 
 A local-first weekly workflow for preparing practical BI and analytics Q&A.
-Each run creates a LinkedIn-ready PNG preview, a one-page PDF document with a
-real clickable profile link, a detailed copy-ready post, and synchronized CSV
-and Excel review queues. It never publishes to LinkedIn.
+Each run creates a LinkedIn-ready PNG preview, a one-page PDF document with
+clickable LinkedIn-profile and portfolio links, a detailed copy-ready post,
+and synchronized CSV and Excel review queues. It never publishes to LinkedIn.
 
 ## Design and output
 
-- Natural Crimson colors are read from `website/assets/css/styles.css`; the card canvas
-  and surface remain pure white. Content keeps at least 64 px of padding.
-- The card has a topic badge, week/date, question, concise answer, optional
-  monospace example, key takeaway, and footer profile button. Text wraps and
-  scales to fit; generation fails rather than clipping text.
+- Natural Crimson colors are read from `website/assets/css/styles.css`: `#d94644`
+  primary, `#fdecec` blush, and a pure `#ffffff` canvas, with no dark mode.
+- The layout order is topic badge and `Week XX • MMM YYYY`, question with a
+  crimson left bar, `ANSWER`, topic-specific definition heading and body,
+  inline `KEY TAKEAWAY:`, then the author and two link pills. The semantic-layer
+  copy matches the Week 04 reference. Text wraps and scales to fit; generation
+  fails rather than clipping text.
 - Pillow produces the PNG. A small standard-library PDF writer embeds that
   image and places a URI link annotation over the visible footer button.
   Standard-library OOXML writes the Excel workbook, so no PDF or spreadsheet
   package needs to be installed.
 - Every PNG and PDF is checked against the strict 8,000,000-byte limit.
-- `LINKEDIN_PROFILE_URL` is the single generator configuration value in
-  `config/__init__.py`. The same value is included in `website/data/manifest.json`
-  for website cards and in the post caption.
+- The footer reads `Belal Mohammed · Senior BI Developer & Data Analyst` and
+  displays clickable **Connect on LinkedIn →** and **Visit Website →** links.
+  `LINKEDIN_PROFILE_URL` and `WEBSITE_URL` are configured in
+  `config/__init__.py`. The manifest records both links and the card author.
 - The post copy includes a hook, step-by-step explanation, practical BI
   example, takeaway, full profile URL, and 3–5 relevant hashtags.
 
@@ -38,12 +41,13 @@ environment variable is needed.
 
 ## Monday review workflow
 
-The default size is `square` (1080 × 1080 px). The other presets are
+The card series is **SELECT * FROM Experience**. The default size is
+`square` (1080 × 1080 px/pt, 1:1). The other presets are
 `portrait` (1080 × 1350 px) and `landscape` (1200 × 627 px). From the repository
 root:
 
 ```powershell
-python -m weekly_linkedin_card --dry-run --size square --update-site
+python -B -m weekly_linkedin_card --dry-run --size square --update-site
 ```
 
 Each run creates a matched `.pdf` and `.png` under
@@ -53,15 +57,29 @@ It logs the full caption, hashtags, relative PDF/PNG paths, and review status to
 - `weekly_linkedin_card\queue\linkedin_queue.xlsx`
 - `weekly_linkedin_card\queue\linkedin_queue.csv`
 
-Open the queue on Monday, review the newest row, upload its **PDF Path** as a
-LinkedIn Document post, and copy **LinkedIn Caption (Copy/Paste)** into the
-post. The PDF footer's **Connect on LinkedIn** button is an embedded clickable
-link; the PNG is for previews or image posts.
+The queue's required columns are `Topic`, `Week_Label`, `Question`, `Answer`,
+`Key_Definition_Heading`, `Key_Definition`, `Key_Takeaway`, `LinkedIn_URL`,
+`Website_URL`, `PDF_Path`, and `PNG_Path`; caption, hashtags, and status columns
+remain for review. Open the queue on Monday, upload **PDF_Path** as a LinkedIn
+Document post, and copy **LinkedIn Caption (Copy/Paste)** into the post. Both
+visible PDF footer pills have clickable URI annotations. PDF page dimensions
+match the PNG's pixel dimensions in points, and both file types must remain
+under 8 MB.
+
+To re-render a known date/question without consuming the next unused question:
+
+```powershell
+python -B -m weekly_linkedin_card --dry-run --date 2027-01-25 --size square --question-id semantic-layer
+```
+
+`--dry-run` still writes the local archive, queue, and history files, but sends
+no email and does not post to LinkedIn. It does not update the website manifest
+unless `--update-site` is explicitly passed.
 
 To prepare a portrait edition instead:
 
 ```powershell
-python -m weekly_linkedin_card --dry-run --size portrait --update-site
+python -B -m weekly_linkedin_card --dry-run --size portrait --update-site
 ```
 
 Landscape is also available with `--size landscape`. Use `--date YYYY-MM-DD`
@@ -72,7 +90,7 @@ questions.
 ## Review the files
 
 The generator prints the exact PNG/PDF dimensions and file sizes, and verifies
-the embedded profile hyperlink before updating the queue. Open the paired
+both embedded footer hyperlinks before updating the queue. Open the paired
 files for visual review:
 
 ```powershell
@@ -92,7 +110,7 @@ Start-Process weekly_linkedin_card\queue\linkedin_queue.xlsx
 Run the focused checks from the repository root:
 
 ```powershell
-python -m unittest discover -s weekly_linkedin_card\tests -v
+python -B -m unittest discover -s weekly_linkedin_card\tests -v
 ```
 
 ## Website preview
@@ -104,18 +122,23 @@ uses the PNG. Build and validate the site, then preview the generated output:
 
 ```powershell
 $site = Join-Path $env:TEMP ("portfolio-site-" + [guid]::NewGuid().ToString("N"))
-python website\build.py --output $site
-python website\validate.py $site
+python -B website\build.py --output $site
+python -B website\validate.py $site
 python -m http.server 8000 --directory $site
 ```
 
-Open `http://localhost:8000/pages/select-from-experience.html` to review the
-**SELECT * FROM Experience** archive.
+Open `http://localhost:8000/blog-contact.html` to review the **My Blog** archive;
+the standalone contact form is at `http://localhost:8000/contact.html`.
 
-The Monday GitHub Actions workflow runs at 06:00 UTC and uploads a review
-artifact. It cannot persist deduplication state or queue changes to the
-repository. Manually sync its archive files, `data/history.json`, queue files,
-and website manifest to preserve the next edition's history.
+The read-only `monday-review.yml` workflow runs at 06:00 UTC and uploads a
+review artifact; it does not persist deduplication state. The
+`weekly-linkedin-card.yml` workflow runs at 07:00 UTC (09:00 EET in Cairo
+winter, 10:00 EEST in summer), generates the Monday edition, and commits only
+the card archive, queue/history, and website manifest. It skips dates already
+recorded in history and skips commits without archive or queue changes. Manual
+runs must target `main`; an optional edition date must be a Monday. GitHub may
+disable scheduled workflows in public repositories after 60 days without
+repository activity; see the root README for the re-enable note.
 
 ## Optional email review
 
@@ -129,7 +152,7 @@ environment variables securely; do not put credentials in source files:
 Then run:
 
 ```powershell
-python -m weekly_linkedin_card --send-review-email --size square --update-site
+python -B -m weekly_linkedin_card --send-review-email --size square --update-site
 ```
 
 The email includes the PDF, PNG, and detailed caption. It does not post to

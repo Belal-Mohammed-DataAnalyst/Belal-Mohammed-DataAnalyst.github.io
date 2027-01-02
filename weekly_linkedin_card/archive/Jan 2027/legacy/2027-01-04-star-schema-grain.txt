@@ -6,4 +6,4 @@ Key takeaway: One fact row should have one clearly stated meaning.
 
 #BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse
 
-— Belal Mohamed
+— Belal Mohammed
