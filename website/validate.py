@@ -18,14 +18,31 @@ from weekly_linkedin_card.config import (  # noqa: E402
     THEME,
 )
 
+EXPECTED_PAGES = {
+    "index.html",
+    "skills-experience.html",
+    "projects-services.html",
+    "blog-contact.html",
+    "contact.html",
+}
+EXPECTED_NAVIGATION = (
+    ("/#top", "BM"),
+    ("/", "Home"),
+    ("/skills-experience.html", "Experience"),
+    ("/projects-services.html", "Projects"),
+    ("/blog-contact.html", "My Blog"),
+    ("/contact.html", "Contact Me"),
+)
+
 
 class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.references: list[tuple[str, str]] = []
         self.ids: set[str] = set()
-        self.nav_links: list[str] = []
+        self.nav_items: list[tuple[str, str]] = []
         self.in_nav = 0
+        self.current_nav_item: tuple[str, list[str]] | None = None
 
     def handle_starttag(self, tag: str, attributes: list[tuple[str, str | None]]) -> None:
         values = dict(attributes)
@@ -33,14 +50,22 @@ class PageParser(HTMLParser):
             self.ids.add(values["id"])
         if tag == "nav":
             self.in_nav += 1
+        if self.in_nav and tag == "a":
+            self.current_nav_item = (values.get("href") or "", [])
         for name in ("href", "src", "action", "poster"):
             value = values.get(name)
             if value:
                 self.references.append((name, value))
-                if self.in_nav and tag == "a" and name == "href":
-                    self.nav_links.append(value)
+
+    def handle_data(self, data: str) -> None:
+        if self.current_nav_item is not None:
+            self.current_nav_item[1].append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self.current_nav_item is not None:
+            href, label_parts = self.current_nav_item
+            self.nav_items.append((href, "".join(label_parts).strip()))
+            self.current_nav_item = None
         if tag == "nav":
             self.in_nav = max(0, self.in_nav - 1)
 
@@ -67,14 +92,30 @@ def validate(site_root: Path) -> int:
     pages = sorted(site_root.rglob("*.html"))
     if not pages:
         errors.append("No HTML pages found.")
+    actual_pages = {page.relative_to(site_root).as_posix() for page in pages}
+    if actual_pages != EXPECTED_PAGES:
+        errors.append(
+            "The site must contain exactly these five pages: "
+            + ", ".join(sorted(EXPECTED_PAGES))
+            + f"; found: {', '.join(sorted(actual_pages)) or '(none)'}."
+        )
+    if not (site_root / ".nojekyll").is_file():
+        errors.append("Missing .nojekyll in the Pages artifact.")
     if THEME["bg-canvas"] != "#ffffff" or THEME["bg-card"] != "#ffffff":
         errors.append("Natural Crimson canvas and card surfaces must remain pure white.")
-    navigation_sets: list[set[str]] = []
-
+    if (
+        THEME["crimson-primary"] != "#d94644"
+        or THEME["crimson-blush"] != "#fdecec"
+    ):
+        errors.append("Natural Crimson primary and blush tokens must remain unchanged.")
     for page in pages:
         parser = PageParser()
         parser.feed(page.read_text(encoding="utf-8"))
-        navigation_sets.append(set(parser.nav_links))
+        if tuple(parser.nav_items) != EXPECTED_NAVIGATION:
+            errors.append(
+                f"{page.relative_to(site_root)}: navigation must match the "
+                "approved five-page titles and routes."
+            )
         for attribute, reference in parser.references:
             if reference.startswith(("mailto:", "tel:", "javascript:", "data:")):
                 continue
@@ -89,12 +130,10 @@ def validate(site_root: Path) -> int:
                 if fragment not in target_parser.ids:
                     errors.append(f"{page.relative_to(site_root)}: missing fragment {reference}")
 
-    nonempty_nav = [links for links in navigation_sets if links]
-    if nonempty_nav and any(links != nonempty_nav[0] for links in nonempty_nav[1:]):
-        errors.append("Page navigation links are inconsistent.")
-
     for stylesheet in site_root.rglob("*.css"):
         content = stylesheet.read_text(encoding="utf-8")
+        if re.search(r"prefers-color-scheme\s*:\s*dark", content, re.IGNORECASE):
+            errors.append(f"{stylesheet.relative_to(site_root)}: dark mode is not allowed.")
         for match in re.finditer(r"url\((?:['\"]?)(.*?)(?:['\"]?)\)", content):
             reference = match.group(1).strip()
             if not reference or reference.startswith(("data:", "http:", "https:")):
@@ -139,7 +178,18 @@ def validate(site_root: Path) -> int:
         try:
             sitemap = ET.parse(sitemap_path)
             namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-            for location in sitemap.findall(".//s:loc", namespace):
+            locations = sitemap.findall(".//s:loc", namespace)
+            sitemap_paths = {
+                (
+                    Path(path.lstrip("/")).as_posix()
+                    if path not in ("", "/")
+                    else "index.html"
+                )
+                for path in (urlsplit(location.text or "").path for location in locations)
+            }
+            if len(locations) != len(EXPECTED_PAGES) or sitemap_paths != EXPECTED_PAGES:
+                errors.append("Sitemap must list exactly the five published pages.")
+            for location in locations:
                 path = urlsplit(location.text or "").path
                 target = site_root / unquote(path.lstrip("/"))
                 if path.endswith("/") or not path:

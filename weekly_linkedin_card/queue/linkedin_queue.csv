@@ -1,5 +1,5 @@
-﻿Week / Date,Topic,Question,Simple Answer,LinkedIn Caption (Copy/Paste),Hashtags,PDF Path,PNG Path,Status
-2027-01-01,SQL,When would you use a window function instead of GROUP BY?,"Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.","When would you use a window function instead of GROUP BY?
+﻿Topic,Week_Label,Question,Answer,Key_Definition_Heading,Key_Definition,Key_Takeaway,LinkedIn_URL,Website_URL,PDF_Path,PNG_Path,LinkedIn Caption (Copy/Paste),Hashtags,Status
+SQL,Week 53 • Jan 2027,When would you use a window function instead of GROUP BY?,"Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.",WHAT IS SQL?,A language for querying and transforming data in relational databases.,Keep detail rows with OVER(); aggregate rows with GROUP BY.,https://www.linkedin.com/in/belal-mohamed-ali/,https://belal-mohammed-dataanalyst.github.io/,archive/Jan 2027/2027-01-01-sql-window-functions-portrait.pdf,archive/Jan 2027/2027-01-01-sql-window-functions-portrait.png,"When would you use a window function instead of GROUP BY?
 
 Use a window function when each result row must stay visible while you calculate a value across related rows, such as a running total or rank. GROUP BY collapses rows into one row per group.
 
@@ -16,8 +16,8 @@ Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
 
 #BusinessIntelligence #DataAnalytics #SQL #SQLTips
 
-— Belal Mohamed",#BusinessIntelligence #DataAnalytics #SQL #SQLTips,archive/Jan 2027/2027-01-01-sql-window-functions-portrait.pdf,archive/Jan 2027/2027-01-01-sql-window-functions-portrait.png,Ready for review
-2027-01-04,Dimensional modeling,What should you define before building a fact table?,Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.,"What should you define before building a fact table?
+— Belal Mohammed",#BusinessIntelligence #DataAnalytics #SQL #SQLTips,Ready for review
+DATA MODELING,Week 01 • Jan 2027,What should you define before building a fact table?,Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.,WHAT IS DIMENSIONAL MODELING?,A way to organize facts and dimensions around business processes.,One fact row should have one clearly stated meaning.,https://www.linkedin.com/in/belal-mohamed-ali/,https://belal-mohammed-dataanalyst.github.io/,archive/Jan 2027/2027-01-04-star-schema-grain-portrait.pdf,archive/Jan 2027/2027-01-04-star-schema-grain-portrait.png,"What should you define before building a fact table?
 
 Define its grain: the exact event represented by one row. Then choose measures and keys that match that event. A clear grain prevents accidental double-counting when dimensions are joined.
 
@@ -34,8 +34,8 @@ Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
 
 #BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse
 
-— Belal Mohamed",#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse,archive/Jan 2027/2027-01-04-star-schema-grain-portrait.pdf,archive/Jan 2027/2027-01-04-star-schema-grain-portrait.png,Ready for review
-2027-01-04,DAX,Why can the same DAX measure return different values?,"A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.","Why can the same DAX measure return different values?
+— Belal Mohammed",#BusinessIntelligence #DataAnalytics #DataModeling #DataWarehouse,Ready for review
+DAX,Week 01 • Jan 2027,Why can the same DAX measure return different values?,"A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.",WHAT IS DAX?,An expression language for calculations in Power BI semantic models.,"When a result surprises you, inspect the active filters and relationships.",https://www.linkedin.com/in/belal-mohamed-ali/,https://belal-mohammed-dataanalyst.github.io/,archive/Jan 2027/2027-01-04-dax-filter-context-portrait.pdf,archive/Jan 2027/2027-01-04-dax-filter-context-portrait.png,"Why can the same DAX measure return different values?
 
 A measure is evaluated in the current filter context. Slicers, visual rows, relationships, and CALCULATE can change which rows are included, so the same measure may correctly vary by visual cell.
 
@@ -52,8 +52,8 @@ Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
 
 #BusinessIntelligence #DataAnalytics #PowerBI #DAX
 
-— Belal Mohamed",#BusinessIntelligence #DataAnalytics #PowerBI #DAX,archive/Jan 2027/2027-01-04-dax-filter-context-portrait.pdf,archive/Jan 2027/2027-01-04-dax-filter-context-portrait.png,Ready for review
-2027-01-11,Data quality,What is a practical first check for a dimension table?,"Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.","What is a practical first check for a dimension table?
+— Belal Mohammed",#BusinessIntelligence #DataAnalytics #PowerBI #DAX,Ready for review
+DATA QUALITY,Week 02 • Jan 2027,What is a practical first check for a dimension table?,"Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.",WHAT IS DATA QUALITY?,"How well data is fit for its intended use, including accuracy and completeness.",Test key uniqueness before trusting downstream totals.,https://www.linkedin.com/in/belal-mohamed-ali/,https://belal-mohammed-dataanalyst.github.io/,archive/Jan 2027/2027-01-11-data-quality-keys-square.pdf,archive/Jan 2027/2027-01-11-data-quality-keys-square.png,"What is a practical first check for a dimension table?
 
 Check that its key is non-null and unique at the intended grain. Duplicate dimension keys can multiply fact rows in joins and inflate measures, even when the source totals looked correct.
 
@@ -70,8 +70,8 @@ Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
 
 #BusinessIntelligence #DataAnalytics #DataQuality #DataGovernance
 
-— Belal Mohamed",#BusinessIntelligence #DataAnalytics #DataQuality #DataGovernance,archive/Jan 2027/2027-01-11-data-quality-keys-square.pdf,archive/Jan 2027/2027-01-11-data-quality-keys-square.png,Ready for review
-2027-01-18,Statistical pitfalls,When can an average hide an important pattern?,"When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.","When can an average hide an important pattern?
+— Belal Mohammed",#BusinessIntelligence #DataAnalytics #DataQuality #DataGovernance,Ready for review
+STATISTICS,Week 03 • Jan 2027,When can an average hide an important pattern?,"When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.",WHAT IS A STATISTICAL PITFALL?,A way summaries or comparisons can mislead when data shape and context are ignored.,Choose a summary that matches the shape of the data and the decision.,https://www.linkedin.com/in/belal-mohamed-ali/,https://belal-mohammed-dataanalyst.github.io/,archive/Jan 2027/2027-01-18-average-vs-median-portrait.pdf,archive/Jan 2027/2027-01-18-average-vs-median-portrait.png,"When can an average hide an important pattern?
 
 When values are skewed or contain extreme observations, the mean can move far from what a typical case looks like. Compare it with the median and show the distribution before choosing a summary.
 
@@ -88,8 +88,8 @@ Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
 
 #BusinessIntelligence #DataAnalytics #Statistics #Analytics
 
-— Belal Mohamed",#BusinessIntelligence #DataAnalytics #Statistics #Analytics,archive/Jan 2027/2027-01-18-average-vs-median-portrait.pdf,archive/Jan 2027/2027-01-18-average-vs-median-portrait.png,Ready for review
-2027-01-25,Semantic models,What problem does a shared semantic layer solve?,"It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.","What problem does a shared semantic layer solve?
+— Belal Mohammed",#BusinessIntelligence #DataAnalytics #Statistics #Analytics,Ready for review
+SEMANTIC LAYER,Week 04 • Jan 2027,What problem does a shared semantic layer solve?,"It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.",WHAT IS A SEMANTIC LAYER?,"A business representation of corporate data that translates complex data schemas into user-friendly terms (like 'Revenue' or 'Active Customers'), providing a single source of truth across all BI tools.","Define a metric once, document it, and reuse it consistently.",https://www.linkedin.com/in/belal-mohamed-ali/,https://belal-mohammed-dataanalyst.github.io/,archive/Jan 2027/2027-01-25-semantic-layer-square.pdf,archive/Jan 2027/2027-01-25-semantic-layer-square.png,"What problem does a shared semantic layer solve?
 
 It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.
 
@@ -106,4 +106,4 @@ Connect with me on LinkedIn: https://www.linkedin.com/in/belal-mohamed-ali/
 
 #BusinessIntelligence #DataAnalytics #SemanticLayer #PowerBI
 
-— Belal Mohamed",#BusinessIntelligence #DataAnalytics #SemanticLayer #PowerBI,archive/Jan 2027/2027-01-25-semantic-layer-square.pdf,archive/Jan 2027/2027-01-25-semantic-layer-square.png,Ready for review
+— Belal Mohammed",#BusinessIntelligence #DataAnalytics #SemanticLayer #PowerBI,Ready for review

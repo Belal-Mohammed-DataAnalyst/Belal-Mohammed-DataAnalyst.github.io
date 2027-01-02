@@ -1,13 +1,23 @@
 {
   "recent": [
+    "semantic-layer",
     "sql-window-functions",
     "star-schema-grain",
     "dax-filter-context",
     "data-quality-keys",
-    "average-vs-median",
-    "semantic-layer"
+    "average-vs-median"
   ],
   "editions": [
+    {
+      "id": "semantic-layer",
+      "date": "2027-01-25",
+      "topic": "Semantic models",
+      "question": "What problem does a shared semantic layer solve?",
+      "answer": "It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.",
+      "image": "archive/Jan 2027/2027-01-25-semantic-layer-square.png",
+      "pdf": "archive/Jan 2027/2027-01-25-semantic-layer-square.pdf",
+      "size": "square"
+    },
     {
       "id": "sql-window-functions",
       "date": "2027-01-01",
@@ -57,16 +67,6 @@
       "image": "archive/Jan 2027/2027-01-18-average-vs-median-portrait.png",
       "pdf": "archive/Jan 2027/2027-01-18-average-vs-median-portrait.pdf",
       "size": "portrait"
-    },
-    {
-      "id": "semantic-layer",
-      "date": "2027-01-25",
-      "topic": "Semantic models",
-      "question": "What problem does a shared semantic layer solve?",
-      "answer": "It centralizes business definitions, relationships, and reusable measures so reports use consistent logic. It does not replace data quality checks or clear ownership of those definitions.",
-      "image": "archive/Jan 2027/2027-01-25-semantic-layer-square.png",
-      "pdf": "archive/Jan 2027/2027-01-25-semantic-layer-square.pdf",
-      "size": "square"
     }
   ]
 }

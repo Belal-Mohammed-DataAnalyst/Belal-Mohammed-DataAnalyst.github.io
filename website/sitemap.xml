@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{SITE_URL}}/</loc></url>
-  <url><loc>{{SITE_URL}}/pages/about.html</loc></url>
-  <url><loc>{{SITE_URL}}/pages/services.html</loc></url>
-  <url><loc>{{SITE_URL}}/pages/projects.html</loc></url>
-  <url><loc>{{SITE_URL}}/pages/skills.html</loc></url>
-  <url><loc>{{SITE_URL}}/pages/experience.html</loc></url>
-  <url><loc>{{SITE_URL}}/pages/{{SERIES_SLUG}}.html</loc></url>
-  <url><loc>{{SITE_URL}}/pages/contact.html</loc></url>
+  <url><loc>{{SITE_URL}}/skills-experience.html</loc></url>
+  <url><loc>{{SITE_URL}}/projects-services.html</loc></url>
+  <url><loc>{{SITE_URL}}/blog-contact.html</loc></url>
+  <url><loc>{{SITE_URL}}/contact.html</loc></url>
 </urlset>

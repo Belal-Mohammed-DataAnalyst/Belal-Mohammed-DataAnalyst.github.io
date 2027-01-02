@@ -1,40 +1,45 @@
 from pathlib import Path
+import re
 import zlib
 
 from PIL import Image
+
+from weekly_linkedin_card.src.renderer import CardLink
+
+
+def _pdf_text_string(value: str) -> str:
+    return f"<FEFF{value.encode('utf-16-be').hex().upper()}>"
 
 
 def write_linked_pdf(
     image_path: Path,
     pdf_path: Path,
-    profile_url: str,
-    link_rect: tuple[int, int, int, int],
+    links: tuple[CardLink, ...],
 ) -> None:
+    if not links:
+        raise ValueError("At least one clickable card link is required.")
     with Image.open(image_path) as card:
         image = card.convert("RGB")
         width, height = image.size
         image_data = zlib.compress(image.tobytes(), level=9)
 
-    page_width = width * 0.75
-    page_height = height * 0.75
-    x0, top0, x1, top1 = link_rect
-    annotation_rect = (
-        x0 * 0.75,
-        (height - top1) * 0.75,
-        x1 * 0.75,
-        (height - top0) * 0.75,
-    )
-    escaped_url = profile_url.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    page_width = float(width)
+    page_height = float(height)
     content = f"q\n{page_width:.4f} 0 0 {page_height:.4f} 0 0 cm\n/Im0 Do\nQ\n".encode(
         "ascii"
+    )
+    annotation_refs = " ".join(
+        f"{object_number} 0 R"
+        for object_number in range(6, 6 + len(links))
     )
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
         (
             f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {page_width:.4f} "
+            f"{page_height:.4f}] /CropBox [0 0 {page_width:.4f} "
             f"{page_height:.4f}] /Resources << /XObject << /Im0 4 0 R >> >> "
-            f"/Contents 5 0 R /Annots [6 0 R] >>"
+            f"/Contents 5 0 R /Annots [{annotation_refs}] >>"
         ).encode("ascii"),
         (
             f"<< /Type /XObject /Subtype /Image /Width {width} /Height {height} "
@@ -46,14 +51,24 @@ def write_linked_pdf(
         f"<< /Length {len(content)} >>\nstream\n".encode("ascii")
         + content
         + b"endstream",
-        (
-            f"<< /Type /Annot /Subtype /Link /Rect "
-            f"[{annotation_rect[0]:.4f} {annotation_rect[1]:.4f} "
-            f"{annotation_rect[2]:.4f} {annotation_rect[3]:.4f}] "
-            f"/Border [0 0 0] /H /I /Contents (Connect on LinkedIn) "
-            f"/A << /S /URI /URI ({escaped_url}) >> >>"
-        ).encode("ascii"),
     ]
+    for link in links:
+        x0, top0, x1, top1 = link.rect
+        annotation_rect = (x0, height - top1, x1, height - top0)
+        escaped_url = (
+            link.url.replace("\\", "\\\\")
+            .replace("(", "\\(")
+            .replace(")", "\\)")
+        )
+        objects.append(
+            (
+                f"<< /Type /Annot /Subtype /Link /Rect "
+                f"[{annotation_rect[0]:.4f} {annotation_rect[1]:.4f} "
+                f"{annotation_rect[2]:.4f} {annotation_rect[3]:.4f}] "
+                f"/Border [0 0 0] /H /I /Contents {_pdf_text_string(link.label)} "
+                f"/A << /S /URI /URI ({escaped_url}) >> >>"
+            ).encode("ascii")
+        )
 
     pdf = bytearray(b"%PDF-1.7\n% LinkedIn card\n")
     offsets = [0]
@@ -77,14 +92,24 @@ def write_linked_pdf(
     pdf_path.write_bytes(pdf)
 
 
-def has_link_annotation(pdf_path: Path, profile_url: str) -> bool:
+def has_link_annotations(pdf_path: Path, links: tuple[CardLink, ...]) -> bool:
     pdf = pdf_path.read_bytes()
-    escaped_url = profile_url.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-    target = f"/S /URI /URI ({escaped_url})".encode("ascii")
-    return (
-        pdf.startswith(b"%PDF-")
-        and b"/Count 1" in pdf
-        and b"/Subtype /Link" in pdf
-        and target in pdf
-        and b"startxref" in pdf
-    )
+    annotations = re.search(rb"/Annots\s*\[([^\]]*)\]", pdf, re.DOTALL)
+    if not annotations or len(re.findall(rb"\d+\s+\d+\s+R", annotations.group(1))) != len(links):
+        return False
+    if not pdf.startswith(b"%PDF-") or b"startxref" not in pdf:
+        return False
+    if pdf.count(b"/Subtype /Link") != len(links):
+        return False
+    for link in links:
+        escaped_url = (
+            link.url.replace("\\", "\\\\")
+            .replace("(", "\\(")
+            .replace(")", "\\)")
+        )
+        if (
+            f"/Contents {_pdf_text_string(link.label)}".encode("ascii") not in pdf
+            or f"/S /URI /URI ({escaped_url})".encode("ascii") not in pdf
+        ):
+            return False
+    return True

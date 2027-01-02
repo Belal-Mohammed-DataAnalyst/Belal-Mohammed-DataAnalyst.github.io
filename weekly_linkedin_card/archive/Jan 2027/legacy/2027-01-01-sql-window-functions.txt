@@ -6,4 +6,4 @@ Key takeaway: Keep detail rows with OVER(); aggregate rows with GROUP BY.
 
 #BusinessIntelligence #DataAnalytics #SQL #SQLTips
 
-— Belal Mohamed
+— Belal Mohammed

@@ -6,12 +6,14 @@ Make this the best freelance portfolio website for Belal Mohamed as a Power BI D
 
 ## Current status
 
-- The concise homepage links to dedicated About, Services, Projects, Skills, Experience, Contact, and `SELECT * FROM Experience` pages under `website/`.
+- The website is limited to exactly five routes and navigation labels: Home (`/`), Experience (`/skills-experience.html`), Projects (`/projects-services.html`), My Blog (`/blog-contact.html`), and Contact Me (`/contact.html`). Home includes the About Me content, and the root route serves it directly.
 - The site includes shared responsive navigation/footer, keyboard focus states, a skip link, reduced-motion support, SEO metadata, Open Graph metadata, and structured data.
 - Four project cards are filterable by tool. Two Python projects include reproducible code, tests, aggregate outputs, and charts. Two Power BI projects include SQL, Power Query, and DAX source assets under `website/projects/`.
-- `website/build.py` creates the GitHub Pages package and includes manifest-referenced card files. Pull requests validate the site and generator; `main` deploys with GitHub Pages Actions. The Monday workflow only uploads a review artifact and does not persist state to the repository.
+- `website/build.py` creates the GitHub Pages package and includes manifest-referenced card files. The validator enforces exactly these five routes, their exact navigation labels, Natural Crimson tokens, local links, manifest assets, and the `.nojekyll` marker. Pull requests validate the site and generator and require the `website-change-approved` label for manual website changes other than the card manifest; require the workflow's `validate` check in branch protection so the gate blocks merging. `main` deploys with GitHub Pages Actions. `weekly-linkedin-card.yml` commits Monday card/archive/queue outputs and the website manifest within its path allowlist; `monday-review.yml` remains read-only and uploads a review artifact.
+- Once the five-page site is locally previewed and merged, freeze its page templates, navigation, layout, and routes from automation. Scheduled card automation may update only `weekly_linkedin_card/` and `website/data/manifest.json`. After every website change, build, validate, and preview all five local routes before merge.
+- The My Blog archive uses the card series title `SELECT * FROM Experience`; each card has the Natural Crimson layout, topic definition, `ANSWER`, key takeaway, and clickable LinkedIn and website footer links.
 - There are no validated Power BI `.pbix` files, dashboard screenshots, or live report links. Do not imply otherwise.
-- The user-site root is `https://belal-mohammed-dataanalyst.github.io/`. The former `/Belal_Mohamed.github.io/` path returns 404; the live root currently serves an older version. Local changes are not published; after merging, set repository Pages source to GitHub Actions.
+- The user-site root is `https://belal-mohammed-dataanalyst.github.io/`. The former `/Belal_Mohamed.github.io/` path returns 404. Publishing the repository root serves `README.md` because its `index.html` is under `website/`; set repository Pages source to GitHub Actions. Local changes are not published.
 - Impact figures, education dates, credentials, and project names differ between the website and available CV versions. Confirm the authoritative details before changing factual claims.
 - Testimonials and independently attributable client results are not currently available.
 
@@ -58,6 +60,8 @@ Make this the best freelance portfolio website for Belal Mohamed as a Power BI D
 ### Before finishing
 
 - Check HTML structure, local links/assets, navigation, responsive/accessibility behavior, and JavaScript syntax.
+- Enforce the exact five routes and page labels, the white/no-dark-mode Natural Crimson palette, and the `website-change-approved` pull-request label gate. Verify the Home landing view directly at `/`.
+- For website changes, build and validate, serve the built site locally, and verify all five routes before merge; include the exact localhost URL and launch command in the handoff.
 - Run focused existing Python tests when project code or data changes; do not install dependencies without approval.
 - Review the final diff and ensure no unrelated or sensitive files changed.
 - Append a truthful session summary to `AI_SESSION_LOG.md` and mistakes/failed commands/wrong assumptions to `AI_MISTAKES_AND_LESSONS.md`.

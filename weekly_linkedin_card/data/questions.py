@@ -13,6 +13,59 @@ class Question:
     code: str = ""
 
 
+TOPIC_LABELS = {
+    "Dimensional modeling": "DATA MODELING",
+    "Statistical pitfalls": "STATISTICS",
+    "Semantic models": "SEMANTIC LAYER",
+}
+
+TOPIC_DEFINITIONS = {
+    "SQL": (
+        "WHAT IS SQL?",
+        "A language for querying and transforming data in relational databases.",
+    ),
+    "Dimensional modeling": (
+        "WHAT IS DIMENSIONAL MODELING?",
+        "A way to organize facts and dimensions around business processes.",
+    ),
+    "DAX": (
+        "WHAT IS DAX?",
+        "An expression language for calculations in Power BI semantic models.",
+    ),
+    "Data quality": (
+        "WHAT IS DATA QUALITY?",
+        "How well data is fit for its intended use, including accuracy and completeness.",
+    ),
+    "Statistical pitfalls": (
+        "WHAT IS A STATISTICAL PITFALL?",
+        "A way summaries or comparisons can mislead when data shape and context are ignored.",
+    ),
+    "Semantic models": (
+        "WHAT IS A SEMANTIC LAYER?",
+        "A business representation of corporate data that translates complex data schemas into user-friendly terms (like 'Revenue' or 'Active Customers'), providing a single source of truth across all BI tools.",
+    ),
+    "KPI design": (
+        "WHAT IS KPI DESIGN?",
+        "Defining an indicator, target, and context for a business objective.",
+    ),
+    "Data warehousing": (
+        "WHAT IS A DATA WAREHOUSE?",
+        "An integrated store of historical data designed for consistent analysis.",
+    ),
+}
+
+
+def topic_label(topic: str) -> str:
+    return TOPIC_LABELS.get(topic, topic.upper())
+
+
+def topic_definition(topic: str) -> tuple[str, str]:
+    try:
+        return TOPIC_DEFINITIONS[topic]
+    except KeyError as error:
+        raise ValueError(f"No key definition configured for topic {topic!r}.") from error
+
+
 QUESTIONS = (
     Question(
         id="sql-window-functions",

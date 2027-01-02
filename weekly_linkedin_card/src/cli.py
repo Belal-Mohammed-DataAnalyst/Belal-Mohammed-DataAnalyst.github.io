@@ -4,7 +4,6 @@ from datetime import date
 from weekly_linkedin_card.config import (
     ARCHIVE_DIR,
     HISTORY_FILE,
-    LINKEDIN_PROFILE_URL,
     MAX_OUTPUT_BYTES,
     PACKAGE_DIR,
     SERIES_TITLE,
@@ -20,9 +19,13 @@ from weekly_linkedin_card.src.generator import (
     update_site_feed,
     write_history,
 )
-from weekly_linkedin_card.src.pdf import has_link_annotation, write_linked_pdf
-from weekly_linkedin_card.src.renderer import render_card
+from weekly_linkedin_card.src.pdf import has_link_annotations, write_linked_pdf
+from weekly_linkedin_card.src.renderer import edition_label, render_card
 from weekly_linkedin_card.src.spreadsheet import log_card
+
+
+def terminal_safe_text(value: str) -> str:
+    return value.encode("ascii", errors="backslashreplace").decode("ascii")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -33,7 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
     delivery.add_argument(
         "--dry-run",
         action="store_true",
-        help="Only save the image and caption locally (the default).",
+        help="Render local files only; never email or post (the default).",
     )
     delivery.add_argument(
         "--send-review-email",
@@ -57,6 +60,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="square",
         help="Card preset: square (1080x1080), portrait (1080x1350), or landscape (1200x627).",
     )
+    parser.add_argument(
+        "--question-id",
+        choices=tuple(question.id for question in QUESTIONS),
+        help="Render a specific question from the bank instead of selecting the next unused one.",
+    )
     return parser
 
 
@@ -64,7 +72,11 @@ def main() -> None:
     args = build_parser().parse_args()
     edition_date = args.date
     history = load_history(HISTORY_FILE)
-    question = select_question(QUESTIONS, history)
+    question = (
+        next(question for question in QUESTIONS if question.id == args.question_id)
+        if args.question_id
+        else select_question(QUESTIONS, history)
+    )
     slug = f"{edition_date.isoformat()}-{question.id}-{args.size}"
     month_dir = ARCHIVE_DIR / edition_date.strftime("%b %Y")
     image_path = month_dir / f"{slug}.png"
@@ -72,9 +84,9 @@ def main() -> None:
     caption_path = month_dir / f"{slug}.txt"
 
     layout = render_card(question, image_path, edition_date, args.size)
-    write_linked_pdf(image_path, pdf_path, LINKEDIN_PROFILE_URL, layout.link_rect)
-    if not has_link_annotation(pdf_path, LINKEDIN_PROFILE_URL):
-        raise ValueError("Generated PDF does not contain the configured profile hyperlink.")
+    write_linked_pdf(image_path, pdf_path, layout.links)
+    if not has_link_annotations(pdf_path, layout.links):
+        raise ValueError("Generated PDF does not contain all configured footer hyperlinks.")
     for output in (image_path, pdf_path):
         if output.stat().st_size >= MAX_OUTPUT_BYTES:
             raise ValueError(f"Generated file exceeds the 8 MB limit: {output}")
@@ -105,13 +117,27 @@ def main() -> None:
     print(f"Generated card: {image_path}")
     print(f"Generated PDF: {pdf_path}")
     print(f"Generated caption: {caption_path}")
+    print(
+        f"Edition: {terminal_safe_text(edition_label(edition_date))}; "
+        f"aspect ratio {layout.width / layout.height:.2f}"
+    )
+    print(
+        f"PNG dimensions: {layout.width} x {layout.height} px; "
+        f"file size {image_path.stat().st_size} bytes"
+    )
+    print(
+        f"PDF MediaBox/CropBox: [0 0 {layout.width} {layout.height}] pt; "
+        f"file size {pdf_path.stat().st_size} bytes"
+    )
     for output in (image_path, pdf_path):
         output_size = output.stat().st_size
         print(
-            f"{output.suffix[1:].upper()}: {layout.width}x{layout.height}, "
+            f"{output.suffix[1:].upper()} limit check: "
             f"{output_size / 1024:.1f} KB ({output_size / 1024 / 1024:.3f} MB)"
         )
-    print(f"Verified embedded PDF hyperlink: {LINKEDIN_PROFILE_URL}")
+    for link in layout.links:
+        label = terminal_safe_text(link.label)
+        print(f"Verified embedded PDF hyperlink ({label}): {link.url}")
     if args.send_review_email:
         sender = SMTPReviewSender()
         sender.send(

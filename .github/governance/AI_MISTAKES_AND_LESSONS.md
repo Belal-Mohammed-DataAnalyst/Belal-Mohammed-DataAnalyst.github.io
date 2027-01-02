@@ -169,3 +169,117 @@ This file was created with the repository's AI guidance and session log to provi
 - **What went wrong:** After the branch history showed that the AI logs had moved into `.github/governance/`, I first attempted to patch their deleted root-level paths. Two file-view attempts also used invalid line ranges.
 - **Why it happened:** I relied on earlier file locations and assumed the viewer supported negative/end-relative ranges without checking the current tracked layout.
 - **How to avoid it next time:** Reconfirm current file paths after inspecting branch changes, and use valid positive line ranges before requesting partial file views.
+
+### 2027-01-02 12:27:57 +02:00 — Read the large session log without a range
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace file viewer
+- **What went wrong:** The initial full-file view of `AI_SESSION_LOG.md` was rejected because it exceeded the viewer size limit.
+- **Why it happened:** I did not check the file size or request only its latest entry.
+- **How to avoid it next time:** Find the latest heading first and read a bounded tail/range.
+
+### 2027-01-02 12:27:57 +02:00 — Used unsupported path separators in a patch
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); apply_patch
+- **What went wrong:** The first patch used forward-slash file paths and failed to resolve the target in this Windows checkout; the same patch succeeded with backslash paths.
+- **Why it happened:** I overlooked the active Windows path requirement when naming patch targets.
+- **How to avoid it next time:** Use backslash-separated repository file paths for patch targets in this environment.
+
+### 2027-01-02 12:27:57 +02:00 — Ripgrep rejected an unescaped brace pattern
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); ripgrep
+- **What went wrong:** A stale-route scan failed to parse because literal template braces were treated as repetition syntax.
+- **Why it happened:** The search expression included `{{...}}` without escaping the braces.
+- **How to avoid it next time:** Escape literal braces or search the identifiers separately.
+
+### 2027-01-02 12:27:57 +02:00 — Weekly-card history path was initialized too early
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); apply_patch, Python 3.14
+- **What went wrong:** The first weekly-card tests and site build failed with `NameError` because `HISTORY_FILE` referenced `QUEUE_DIR` before it was assigned.
+- **Why it happened:** I moved the history path without preserving the order of dependent configuration constants.
+- **How to avoid it next time:** Check declaration order after moving a configured path; the constant was moved below `QUEUE_DIR`, then tests and build passed.
+
+### 2027-01-02 12:27:57 +02:00 — Dry-run write audit did not normalize Windows paths
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Python 3.14 and PowerShell
+- **What went wrong:** The first isolated dry-run scope check reported permitted writes as unexpected because its path matcher expected forward slashes; it also counted interpreter bytecode.
+- **Why it happened:** The audit assumed POSIX path separators and did not disable Python bytecode generation.
+- **How to avoid it next time:** Normalize paths with `Path.as_posix()` and run with `-B`/`PYTHONDONTWRITEBYTECODE=1`; the corrected isolated audit passed with writes limited to the archive, queue, and manifest.
+
+### 2027-01-02 12:27:57 +02:00 — Spreadsheet audit compared newline encodings literally
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Python 3.14
+- **What went wrong:** The first existing-queue comparison reported a CSV/XLSX mismatch even though corresponding caption text differed only in CRLF versus LF line endings.
+- **Why it happened:** The audit compared serialized line endings rather than normalized cell values.
+- **How to avoid it next time:** Normalize embedded newlines before comparing CSV and workbook cells; the corrected check confirmed all six rows match.
+
+### 2027-01-02 12:45:33 +02:00 — Repeated an oversized governance-file view
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace file viewer and PowerShell
+- **What went wrong:** I attempted to open the full `AI_MISTAKES_AND_LESSONS.md`; the viewer rejected the 21.5 KB file, then I recovered with a bounded tail.
+- **Why it happened:** I did not apply the existing lesson to use a bounded read for large governance logs.
+- **How to avoid it next time:** Use `Get-Content -Tail` or a positive line range for large logs instead of a full-file view.
+
+### 2027-01-02 12:45:33 +02:00 — Used a misspelled repository path in a final scan
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); ripgrep
+- **What went wrong:** A card-string scan referenced a nonexistent `Belal_Mohammed_DataAnalyst` folder and failed; it passed after using the confirmed repository path.
+- **Why it happened:** I reconstructed the checkout path instead of copying the known working path.
+- **How to avoid it next time:** Search from the repository-relative path or reuse the exact workspace path.
+
+### 2027-01-02 12:45:33 +02:00 — Caught two PDF refactor mistakes before testing
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); code inspection and apply_patch
+- **What went wrong:** The first renderer/PDF patch left a footer font reference before initialization and a link-check expression that did not match the emitted PDF dictionary spacing.
+- **Why it happened:** I changed the footer and annotation structure without re-reading the complete modified blocks.
+- **How to avoid it next time:** Inspect the entire edited function before running tests; both issues were corrected, and the subsequent 10-test suite and Poppler link inspection passed.
+
+### 2027-01-02 14:45:36 +02:00 — User revised the page-count requirement
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace viewer and apply_patch
+- **What went wrong:** The repository guardrails and site validator still enforced four pages after the user requested a fifth, standalone Contact page.
+- **Why it happened:** The latest request superseded the earlier four-page architecture, requiring the matching sitemap and guardrails to change with the site.
+- **How to avoid it next time:** Treat the latest explicit page architecture as authoritative and update every route-count check and policy reference together.
+
+### 2027-01-02 14:45:36 +02:00 — Initial navigation audit counted the brand link
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell and Python HTMLParser
+- **What went wrong:** The first navigation assertion expected five menu links but included the separate BM brand/home link, so the audit failed.
+- **Why it happened:** The parser treated every anchor inside `<nav>` as a menu item.
+- **How to avoid it next time:** Distinguish the `.brand` anchor from the menu links in structural checks; the corrected audit verified all five labels, destinations, and active states.
+
+### 2027-01-02 15:18:11 +02:00 — Unicode link labels crashed Windows CLI output
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Python 3.14, PowerShell, and apply_patch
+- **What went wrong:** The isolated weekly-card dry run rendered and saved its outputs, then crashed while printing an arrow-bearing footer label to a Windows CP1252 console.
+- **Why it happened:** The renderer's visible link label was also printed directly to stdout, whose active encoding cannot represent the arrow.
+- **How to avoid it next time:** Keep the real Unicode label in the card/PDF, but escape non-ASCII characters in terminal-only status output. Added a focused regression assertion and reran the isolated dry run with CP1252.
+
+### 2027-01-02 15:18:11 +02:00 — Verification harnesses initially lacked inputs or URL encoding
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Python 3.14, PowerShell, and HTTP server
+- **What went wrong:** The first isolated generator copy omitted the stylesheet required by shared configuration, and the first archive HTTP audit passed unescaped spaces in URL paths. A final annotation check used literal arrow characters in a PowerShell-fed Python snippet; the CP1252 pipe converted them to question marks and caused a false assertion failure. A subsequent localhost recheck incorrectly used `HTTPConnection` as a context manager. An initial `git diff --check` also treated repository CRLF endings as trailing whitespace; one file-view request used an invalid negative line range, and an ancillary read used a nonexistent agent identifier.
+- **Why it happened:** The checks did not mirror the generator's shared configuration, URL encoding, stdin encoding, HTTPConnection API, Git whitespace settings, or positive-range tool requirements.
+- **How to avoid it next time:** Copy the stylesheet/manifest into isolated fixtures, percent-encode URL path spaces, represent non-ASCII test literals with code-point escapes across Windows pipes, close HTTP connections explicitly, use the repository's established `core.whitespace=cr-at-eol` check, and use positive file ranges/direct reads. Corrected checks passed; no repository data was lost.
+
+### 2027-01-02 15:18:11 +02:00 — Workflow YAML linter was unavailable
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell
+- **What went wrong:** The local validation attempt could not run `actionlint` or PyYAML because neither is installed.
+- **Why it happened:** This checkout has no workflow-YAML linter available, and adding tooling was outside scope.
+- **How to avoid it next time:** Run the repository's CI workflow after a human opens the PR or make an approved linter available; the workflow syntax was reviewed manually in this session.
+
+### 2027-01-02 15:49:39 +02:00 — Oversized governance reads needed bounded recovery
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); workspace viewer and PowerShell
+- **What went wrong:** The first full view of `AI_MISTAKES_AND_LESSONS.md` exceeded the viewer limit, and a 100-line `AI_SESSION_LOG.md` tail exceeded the tool output limit.
+- **Why it happened:** I requested large governance content before using the known bounded-read approach.
+- **How to avoid it next time:** Use `forceReadLargeFiles` only when the entire document is needed; otherwise locate the latest heading and read its positive line range.
+
+### 2027-01-02 15:49:39 +02:00 — Workflow audit assertion counted overlapping YAML keys
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); Python 3.14 and PowerShell
+- **What went wrong:** A static check expected two occurrences of `name: github-pages`, but the text also appears in the environment `name` and inside `artifact_name`; the assertion failed twice despite valid workflow settings.
+- **Why it happened:** The check counted a substring globally instead of checking the upload and deploy input lines in context.
+- **How to avoid it next time:** Assert exact indented YAML keys or parse the workflow structure; the corrected checks passed.
+
+### 2027-01-02 15:49:39 +02:00 — Local preview probes used an incomplete title and wrong temp path
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell and ripgrep
+- **What went wrong:** The first Home title check omitted the branded `| Belal Mohamed` suffix, and an ancillary search used `D:\Users` instead of the actual `C:\Users` preview path.
+- **Why it happened:** I assumed the title contained only the navigation label and reconstructed the temporary path instead of copying the build output.
+- **How to avoid it next time:** Inspect the actual title markup and reuse the exact emitted preview root; the corrected Home check and all route requests passed.
+
+### 2027-01-02 16:27:14 +02:00 — Merge-audit test command was piped as Python source
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); PowerShell and Python 3.14
+- **What went wrong:** I wrapped the unittest shell command in a Python here-string, so Python raised a `SyntaxError` instead of running the tests.
+- **Why it happened:** I used the here-string pattern intended for inline Python code when the test runner should have been invoked directly.
+- **How to avoid it next time:** Invoke test commands directly through PowerShell; the corrected unittest command passed all 12 tests.
+
+### 2027-01-02 16:27:14 +02:00 — First review-workflow patch used an incorrect repository path
+- **AI model/tool:** GitHub Copilot CLI (Auto mode; concrete model not disclosed); apply_patch
+- **What went wrong:** The first patch targeted a misspelled repository path and failed with `ENOENT`; no file was modified by that attempt.
+- **Why it happened:** I manually reconstructed the path instead of copying the confirmed workspace path.
+- **How to avoid it next time:** Reuse the exact active repository path from the environment; the patch was reapplied successfully to the correct file.

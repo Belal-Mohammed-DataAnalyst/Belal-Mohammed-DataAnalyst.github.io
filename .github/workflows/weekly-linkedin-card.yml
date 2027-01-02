@@ -1,0 +1,184 @@
+name: Generate weekly LinkedIn card
+
+on:
+  schedule:
+    # 07:00 UTC Monday = 09:00 EET in Cairo winter (UTC+2), 10:00 EEST in summer.
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      edition_date:
+        description: "Optional Monday date (YYYY-MM-DD); defaults to the latest Monday in UTC."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-linkedin-card
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Restrict write runs to main
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Run this workflow on main so generated cards are committed only to the default branch."
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install card generator dependency
+        run: python -m pip install -r weekly_linkedin_card/requirements.txt
+
+      - name: Resolve edition date and check idempotency
+        id: edition
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EDITION_DATE_INPUT: ${{ inputs.edition_date || '' }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import date, datetime, timedelta, timezone
+          from pathlib import Path
+
+          event_name = os.environ["EVENT_NAME"]
+          date_input = os.environ["EDITION_DATE_INPUT"].strip()
+          today = datetime.now(timezone.utc).date()
+          if event_name == "schedule":
+              edition_date = today
+          elif date_input:
+              try:
+                  edition_date = date.fromisoformat(date_input)
+              except ValueError as error:
+                  raise SystemExit("edition_date must use YYYY-MM-DD format.") from error
+              if edition_date.isoformat() != date_input:
+                  raise SystemExit("edition_date must use YYYY-MM-DD format.")
+          else:
+              edition_date = today - timedelta(days=today.weekday())
+
+          if edition_date.weekday() != 0:
+              raise SystemExit(f"Edition date must be a Monday: {edition_date.isoformat()}")
+
+          history_path = Path("weekly_linkedin_card/queue/history.json")
+          already_generated = False
+          if history_path.is_file():
+              history = json.loads(history_path.read_text(encoding="utf-8"))
+              if not isinstance(history, dict) or not isinstance(history.get("recent"), list):
+                  raise SystemExit("The card history has an invalid structure.")
+              editions = history.get("editions", [])
+              if not isinstance(editions, list):
+                  raise SystemExit("The card history has an invalid editions list.")
+              already_generated = any(
+                  isinstance(edition, dict) and edition.get("date") == edition_date.isoformat()
+                  for edition in editions
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"edition_date={edition_date.isoformat()}\n")
+              output.write(f"generate={'false' if already_generated else 'true'}\n")
+          if already_generated:
+              print(f"An edition already exists for {edition_date.isoformat()}; skipping generation.")
+          else:
+              print(f"Generating the Monday edition dated {edition_date.isoformat()}.")
+          PY
+
+      - name: Generate card, queue entries, history, and website manifest
+        if: steps.edition.outputs.generate == 'true'
+        run: >-
+          python -B -m weekly_linkedin_card
+          --dry-run
+          --size square
+          --update-site
+          --date "${{ steps.edition.outputs.edition_date }}"
+
+      - name: Reject changes outside the generator and manifest
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+
+          result = subprocess.run(
+              ["git", "status", "--porcelain=v1", "--untracked-files=all", "-z"],
+              check=True,
+              capture_output=True,
+          )
+          entries = result.stdout.split(b"\0")
+          paths = []
+          index = 0
+          while index < len(entries):
+              entry = entries[index]
+              index += 1
+              if not entry:
+                  continue
+              status = entry[:2]
+              paths.append(entry[3:].decode("utf-8"))
+              if b"R" in status or b"C" in status:
+                  if index >= len(entries) or not entries[index]:
+                      raise SystemExit("Git returned an incomplete rename/copy status.")
+                  paths.append(entries[index].decode("utf-8"))
+                  index += 1
+          allowed = lambda path: (
+              path.startswith("weekly_linkedin_card/")
+              or path == "website/data/manifest.json"
+          )
+          unexpected = [path for path in paths if not allowed(path)]
+          if unexpected:
+              print("Refusing to commit changes outside the allowed paths:", file=sys.stderr)
+              print("\n".join(unexpected), file=sys.stderr)
+              raise SystemExit(1)
+          print(f"All {len(paths)} changed path(s) are within the write allowlist.")
+          PY
+
+      - name: Commit and push new card outputs
+        env:
+          EDITION_DATE: ${{ steps.edition.outputs.edition_date }}
+        run: |
+          git add --all -- weekly_linkedin_card website/data/manifest.json
+          python - <<'PY'
+          import subprocess
+          import sys
+
+          result = subprocess.run(
+              ["git", "diff", "--cached", "--name-only", "-z"],
+              check=True,
+              capture_output=True,
+          )
+          paths = [path.decode("utf-8") for path in result.stdout.split(b"\0") if path]
+          allowed = lambda path: (
+              path.startswith("weekly_linkedin_card/")
+              or path == "website/data/manifest.json"
+          )
+          unexpected = [path for path in paths if not allowed(path)]
+          if unexpected:
+              print("Refusing to commit staged paths outside the allowlist:", file=sys.stderr)
+              print("\n".join(unexpected), file=sys.stderr)
+              raise SystemExit(1)
+          PY
+
+          if git diff --cached --quiet; then
+            echo "No generated changes; skipping commit."
+            exit 0
+          fi
+
+          if git diff --cached --quiet -- weekly_linkedin_card/archive weekly_linkedin_card/queue; then
+            echo "No new archive or queue changes; skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(cards): generate edition ${EDITION_DATE}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
